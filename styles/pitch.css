@@ -171,7 +171,7 @@ main.reveal.reveal-viewport,
 .reveal .slides > section {
   height: 100% !important;
   width: 100% !important;
-  padding: 96px 0 0 !important;
+  padding: 86px 0 0 !important;
   margin: 0 !important;
   display: flex !important;
   flex-direction: column;
@@ -215,17 +215,18 @@ main.reveal.reveal-viewport,
 
 /* Logo oficial do Educa+ Digital fixa no topo direito enquanto os slides deslizam */
 .fixed-logo {
-  position: fixed;
-  top: clamp(14px, 2.2vh, 22px);
-  right: clamp(20px, 2.75vw, 44px);
-  z-index: 40;
+  position: fixed !important;
+  top: clamp(14px, 2.2vh, 22px) !important;
+  right: clamp(20px, 2.75vw, 44px) !important;
+  z-index: 40 !important;
+  transform: none !important;
   pointer-events: none;
 }
 
 .fixed-logo .header-logo,
 .header-logo {
-  height: clamp(36px, min(8.4vh, 4.72vw), 88px) !important;
-  max-height: 88px !important;
+  height: clamp(34px, min(7.5vh, 4.2vw), 78px) !important;
+  max-height: 78px !important;
   width: auto !important;
   margin: 0 !important;
   object-fit: contain;
