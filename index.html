@@ -18,7 +18,7 @@
     window.tailwind = { config: { corePlugins: { preflight: false } } };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles/pitch.css?v=10" />
+  <link rel="stylesheet" href="styles/pitch.css?v=11" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -74,11 +74,10 @@
         </aside>
       </section>
 
-      <!-- SLIDE 2 -->
+      <!-- SLIDE 3 -->
       <section>
         <div class="slide-body">
           <div class="slide-head">
-            <span class="focus-pill">FOCO: PESSOAS IDOSAS</span>
             <h2>Para quem é o Educa+?</h2>
             <p class="slide-lead">Para quem quer usar o celular com mais autonomia.</p>
           </div>
@@ -598,6 +597,17 @@
     (function hydratePitch() {
       const cfg = window.EDUCA_PITCH_CONFIG || {};
 
+      function getNewsIcon(veiculo) {
+        const key = String(veiculo || "").toLowerCase();
+        if (key.includes("g1")) {
+          return `<span class="news-brand" aria-hidden="true"><svg viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="6" fill="#C4170C"/><text x="18" y="16.8" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">g1</text></svg></span>`;
+        }
+        if (key.includes("cnn")) {
+          return `<span class="news-brand" aria-hidden="true"><svg viewBox="0 0 46 24" fill="none"><rect width="46" height="24" rx="6" fill="#CC0000"/><text x="23" y="16.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="900" letter-spacing="0.4" fill="#FFFFFF">CNN</text></svg></span>`;
+        }
+        return `<span class="news-brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0B5ED7"/><path d="M6 8h12M6 12h12M6 16h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+      }
+
       const manchetesEl = document.getElementById("manchetesStack");
       if (manchetesEl && Array.isArray(cfg.manchetes)) {
         manchetesEl.innerHTML = cfg.manchetes
@@ -605,7 +615,7 @@
           .map(
             (m) => `
             <article class="news-row">
-              <div class="news-outlet">${m.veiculo} · ${m.secao}</div>
+              <div class="news-outlet">${getNewsIcon(m.veiculo)}<span>${m.veiculo} · ${m.secao}</span></div>
               <h3>${m.titulo}</h3>
             </article>
           `
@@ -634,9 +644,10 @@
           const wrap = document.getElementById(`persona${idx}Wrap`);
           if (titulo && p.tituloSlide) titulo.textContent = p.tituloSlide;
           if (wrap) {
+            const altClass = idx % 2 === 1 ? " persona-photo-shell--alt" : "";
             wrap.innerHTML = `
               <figure class="persona-photo-frame">
-                <div class="persona-photo-shell">
+                <div class="persona-photo-shell${altClass}">
                   <img src="${p.fotoReal}" alt="${p.fotoAlt || p.nome}" style="object-position:${p.fotoPosicao || "center center"};" />
                 </div>
                 <figcaption class="img-caption">${p.fotoCredito || "Imagem ilustrativa de persona."}</figcaption>

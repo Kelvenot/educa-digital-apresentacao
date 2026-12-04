@@ -368,13 +368,32 @@ main.reveal.reveal-viewport,
 }
 
 .news-outlet {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--green);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.news-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.news-brand svg {
+  height: 24px;
+  width: auto;
+  display: block;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(9, 36, 86, 0.14);
 }
 
 .news-row h3 {
@@ -438,7 +457,7 @@ main.reveal.reveal-viewport,
   color: var(--muted);
 }
 
-/* Moldura moderna arredondada para telas reais do aplicativo */
+/* Telas reais flutuando diretamente sobre o gradiente (sem quadro branco) */
 .media-frame {
   margin: 0;
   display: flex;
@@ -448,42 +467,35 @@ main.reveal.reveal-viewport,
 }
 
 .phone-stage {
-  padding: 16px 34px;
-  border-radius: 48px;
-  background: linear-gradient(
-    155deg,
-    rgba(234, 243, 255, 0.78) 0%,
-    rgba(255, 255, 255, 0.92) 55%,
-    rgba(232, 247, 238, 0.68) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 24px 54px rgba(9, 36, 86, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .reveal .phone-stage img {
-  height: 615px;
+  height: 620px;
   width: auto;
   max-width: 100%;
-  max-height: 615px !important;
+  max-height: 620px !important;
   object-fit: contain;
-  border-radius: 36px;
-  box-shadow: 0 18px 40px rgba(9, 36, 86, 0.15), 0 0 0 1px rgba(9, 36, 86, 0.06);
+  border-radius: 42px;
+  box-shadow: 0 28px 60px rgba(9, 36, 86, 0.2), 0 4px 14px rgba(9, 36, 86, 0.08);
   display: block;
   margin: 0 !important;
 }
 
 .split--demo .phone-stage {
-  padding: 14px 28px;
-  border-radius: 44px;
+  padding: 0;
 }
 
 .reveal .split--demo .phone-stage img {
-  height: 555px;
-  max-height: 555px !important;
-  border-radius: 34px;
+  height: 575px;
+  max-height: 575px !important;
+  border-radius: 40px;
 }
 
 .split--cover {
@@ -495,16 +507,10 @@ main.reveal.reveal-viewport,
 }
 
 .web-stage {
-  padding: 16px;
-  border-radius: 36px;
-  background: linear-gradient(
-    155deg,
-    rgba(234, 243, 255, 0.82) 0%,
-    rgba(255, 255, 255, 0.94) 55%,
-    rgba(232, 247, 238, 0.72) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 24px 54px rgba(9, 36, 86, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -513,10 +519,10 @@ main.reveal.reveal-viewport,
 .reveal .web-stage img {
   width: 100%;
   height: auto;
-  max-height: 495px !important;
+  max-height: 515px !important;
   object-fit: cover;
-  border-radius: 24px;
-  box-shadow: 0 14px 34px rgba(9, 36, 86, 0.14), 0 0 0 1px rgba(9, 36, 86, 0.06);
+  border-radius: 56px 18px 56px 18px;
+  box-shadow: 0 28px 64px rgba(9, 36, 86, 0.18), 0 4px 14px rgba(9, 36, 86, 0.08);
   display: block;
   margin: 0 !important;
 }
@@ -530,32 +536,34 @@ main.reveal.reveal-viewport,
 }
 
 .dual-phone-stage {
-  padding: 16px 24px;
-  border-radius: 44px;
-  background: linear-gradient(
-    155deg,
-    rgba(234, 243, 255, 0.8) 0%,
-    rgba(255, 255, 255, 0.93) 55%,
-    rgba(232, 247, 238, 0.7) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow: 0 24px 54px rgba(9, 36, 86, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 24px;
 }
 
 .reveal .dual-phone-stage img {
-  height: 510px;
+  height: 530px;
   width: auto;
-  max-width: 48%;
-  max-height: 510px !important;
+  max-width: 47%;
+  max-height: 530px !important;
   object-fit: contain;
-  border-radius: 30px;
-  box-shadow: 0 16px 36px rgba(9, 36, 86, 0.14), 0 0 0 1px rgba(9, 36, 86, 0.06);
+  border-radius: 38px;
+  box-shadow: 0 26px 56px rgba(9, 36, 86, 0.2), 0 4px 14px rgba(9, 36, 86, 0.08);
   display: block;
   margin: 0 !important;
+}
+
+.reveal .dual-phone-stage img:first-child {
+  transform: translateY(-10px);
+}
+
+.reveal .dual-phone-stage img:last-child {
+  transform: translateY(12px);
 }
 
 .img-caption {
@@ -563,12 +571,12 @@ main.reveal.reveal-viewport,
   font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.35;
-  color: var(--muted);
+  color: rgba(9, 36, 86, 0.76);
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* Layout de Persona (1 persona por slide, arco orgânico moderno + colunas alinhadas) */
+/* Layout de Persona (recortes modernos variados, sem quadro branco de fundo) */
 .persona-layout {
   display: grid;
   grid-template-columns: 430px minmax(0, 1fr);
@@ -582,18 +590,22 @@ main.reveal.reveal-viewport,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .persona-photo-shell {
   width: 100%;
   height: 472px;
-  padding: 10px;
-  border-radius: 196px 196px 44px 44px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba(9, 36, 86, 0.08);
-  box-shadow: 0 22px 48px rgba(9, 36, 86, 0.11), 0 2px 6px rgba(9, 36, 86, 0.05);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 170px 40px 170px 40px;
+  box-shadow: 0 28px 58px rgba(9, 36, 86, 0.22), 0 4px 14px rgba(9, 36, 86, 0.08);
   overflow: hidden;
+}
+
+.persona-photo-shell--alt {
+  border-radius: 40px 170px 40px 170px;
 }
 
 .reveal .persona-photo-shell img {
@@ -602,7 +614,7 @@ main.reveal.reveal-viewport,
   max-width: none;
   max-height: none;
   object-fit: cover;
-  border-radius: 186px 186px 34px 34px;
+  border-radius: 0;
   display: block;
   margin: 0 !important;
 }
