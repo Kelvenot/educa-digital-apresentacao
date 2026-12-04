@@ -37,7 +37,7 @@ window.EDUCA_FONTES = {
     {
       categoria: "Acessibilidade",
       orgao: "W3C WCAG 2.2 AA • Google Fonts / Braille Institute",
-      titulo: "Contraste ≥ 4,5:1, áreas de toque ≥ 44px e tipografia Nunito, Atkinson Hyperlegible e Inter (OFL).",
+      titulo: "Contraste ≥ 4,5:1, áreas de toque ≥ 44px e tipografia Lexend, Atkinson Hyperlegible e Inter (OFL).",
       url: "w3.org/TR/WCAG22"
     }
   ]
