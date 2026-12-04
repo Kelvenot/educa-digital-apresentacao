@@ -936,24 +936,36 @@ main.reveal.reveal-viewport,
 }
 
 .closing-prompt {
-  position: relative;
-  overflow: hidden;
-  padding: 22px 28px 22px 32px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  padding: 24px 28px;
 }
 
-.closing-prompt::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 5px;
-  background: var(--blue);
+.closing-alert-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 800;
+  color: #055930;
+}
+
+.reveal .closing-alert-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  margin: 0 !important;
+  display: block;
+  object-fit: contain;
 }
 
 .closing-prompt p {
-  font-size: 28px !important;
+  font-size: 27px !important;
   font-weight: 800;
+  line-height: 1.32 !important;
   color: var(--ink) !important;
   margin: 0 !important;
 }
@@ -961,7 +973,7 @@ main.reveal.reveal-viewport,
 .closing-question {
   font-size: 34px !important;
   font-weight: 900;
-  color: var(--green) !important;
+  color: #055930 !important;
 }
 
 .qr-card {
