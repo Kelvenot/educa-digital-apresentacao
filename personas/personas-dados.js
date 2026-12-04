@@ -17,10 +17,9 @@ window.EDUCA_PERSONAS = [
     perfil: "Usa o celular para falar com a família e pagar contas",
     fotoReal: "personas/dona-maria/pexels-lucas-correa-2161297564-37455823.jpg",
     fotoOrientacao: "vertical",
-    fotoPosicao: "center 35%",
+    fotoPosicao: "62% 26%",
     fotoAlt: "Imagem ilustrativa da persona Dona Maria (Foto: Lucas Correa / Pexels)",
-    fotoCredito:
-      "Foto: Lucas Correa / Pexels (ID 37455823) — Imagem ilustrativa para representação de persona.",
+    fotoCredito: "Foto: Lucas Correa / Pexels • Imagem ilustrativa",
     fotoUrl:
       "https://www.pexels.com/pt-br/foto/mulher-idosa-costurando-em-casa-em-manaus-37455823/",
     cenarioGolpe:
@@ -42,10 +41,9 @@ window.EDUCA_PERSONAS = [
     perfil: "Caseiro • Recebe o salário por Pix e usa o celular para o básico",
     fotoReal: "personas/seu-joaquim/pexels-jmendezrf-3075517.jpg",
     fotoOrientacao: "horizontal",
-    fotoPosicao: "center 20%",
+    fotoPosicao: "50% 20%",
     fotoAlt: "Imagem ilustrativa da persona Seu Joaquim (Foto: Juan Mendez / Pexels)",
-    fotoCredito:
-      "Foto: Juan Mendez / Pexels (ID 3075517) — Imagem ilustrativa para representação de persona.",
+    fotoCredito: "Foto: Juan Mendez / Pexels • Imagem ilustrativa",
     fotoUrl:
       "https://www.pexels.com/pt-br/foto/foto-de-retrato-de-um-homem-idoso-com-camisa-de-colarinho-azul-e-chapeu-preto-3075517/",
     cenarioGolpe:

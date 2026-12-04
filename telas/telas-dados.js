@@ -10,8 +10,8 @@ window.EDUCA_TELAS = [
     id: "solucao-tela-real",
     titulo: "Celular simulado, sem dinheiro real",
     badge: "05 • A Solução",
-    imagem: "telas/imagens/01-tela-inicial-preteste.svg",
-    legenda: "Captura do protótipo — Educa+ Digital",
+    imagem: "telas/imagens/IMG-20261203-WA0033.jpg",
+    legenda: "Tela real do Educa+ Digital • celular simulado para treino seguro",
     descricao:
       "Treino prático em celular simulado, com opção de entrar como visitante.",
     destaques: [
@@ -24,8 +24,8 @@ window.EDUCA_TELAS = [
     id: "demo-modo-livre",
     titulo: "Na prática: do menu à LIA AI",
     badge: "06 • Demonstração",
-    imagem: "telas/imagens/03-modo-livre-lia.svg",
-    legenda: "Demonstração ao vivo · Modo Livre e LIA AI",
+    imagem: "telas/imagens/IMG-20261203-WA0035.jpg",
+    legenda: "Tela real do Educa+ Digital • Modo Livre com simulação de golpe",
     descricao:
       "Fluxo completo em 1 minuto no simulador.",
     destaques: [

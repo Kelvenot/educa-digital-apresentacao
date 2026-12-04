@@ -18,7 +18,7 @@
     window.tailwind = { config: { corePlugins: { preflight: false } } };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles/pitch.css?v=3" />
+  <link rel="stylesheet" href="styles/pitch.css?v=4" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -33,25 +33,24 @@
         <div class="slide-body">
           <h1>O golpe começa no celular.<br /><span class="accent-blue">O aprendizado também.</span></h1>
           <div class="news-stack" id="manchetesStack"></div>
-          <p class="meta-note">Manchetes reais com nome e veículo • links e referências completas no quadro final (Slide 12).</p>
         </div>
 
         <footer class="slide-footer">
           <span>01 / 12</span>
         </footer>
         <aside class="notes">
-          [Slide 1 — Mariana] O golpe começa no celular. O aprendizado também. Apresente as manchetes reais e introduza Dona Maria (68) e Seu Joaquim (71).
+          [Slide 1 — Mariana] O golpe começa no celular. O aprendizado também. Apresente as manchetes reais (referências completas no Slide 12) e introduza Dona Maria (68) e Seu Joaquim (71).
         </aside>
       </section>
 
       <!-- SLIDE 2 -->
       <section>
         <div class="slide-body">
-          <h2>Para quem é o Educa+?</h2>
-          <p class="slide-lead" style="font-size:34px !important; font-weight:800; color:#092456;">
-            Para quem quer usar o celular com mais autonomia.
-          </p>
-          <span class="focus-pill">FOCO: PESSOAS IDOSAS</span>
+          <div class="slide-head">
+            <span class="focus-pill">FOCO: PESSOAS IDOSAS</span>
+            <h2>Para quem é o Educa+?</h2>
+            <p class="slide-lead">Para quem quer usar o celular com mais autonomia.</p>
+          </div>
 
           <div class="grid-3">
             <article class="card">
@@ -113,20 +112,23 @@
           <h2>O problema é real — e validar com idosos guia o produto.</h2>
 
           <div class="grid-3">
-            <article class="card">
+            <article class="card kpi-card">
               <span class="kpi-num kpi-num--sm">80%</span>
-              <h3 style="margin-top:6px;">Só pelo celular</h3>
-              <p>Usuários de internet 60+ no Brasil (TIC Domicílios 2024).</p>
+              <h3>Só pelo celular</h3>
+              <p class="kpi-label">Usuários de internet 60+ no Brasil.</p>
+              <span class="kpi-source">TIC Domicílios 2024</span>
             </article>
-            <article class="card">
+            <article class="card kpi-card">
               <span class="kpi-num kpi-num--sm">4 em 10</span>
-              <h3 style="margin-top:6px;">Vítimas de golpe</h3>
-              <p>Entrevistados 60+ (Serasa, Silverguard e Opinion Box, 2025).</p>
+              <h3>Vítimas de golpe</h3>
+              <p class="kpi-label">Entrevistados 60+ já sofreram fraude.</p>
+              <span class="kpi-source">Serasa, Silverguard e Opinion Box, 2025</span>
             </article>
-            <article class="card card--blue">
+            <article class="card card--blue kpi-card">
               <span class="kpi-num kpi-num--sm">71,7%</span>
-              <h3 style="margin-top:6px;">Via mensagens</h3>
-              <p>Relatos de golpes com Pix 60+ (Silverguard / SOS Golpe, 2024).</p>
+              <h3>Via mensagens</h3>
+              <p class="kpi-label">Relatos de golpes com Pix em pessoas 60+.</p>
+              <span class="kpi-source">Silverguard / SOS Golpe, 2024</span>
             </article>
           </div>
 
@@ -145,22 +147,22 @@
       <section>
         <div class="slide-body">
           <div class="split--screen">
-            <div style="display:flex; flex-direction:column; gap:20px;">
+            <div class="split-copy">
               <h1>Um celular<br />de treino.</h1>
-              <p style="font-size:32px; font-weight:900; color:#088A4B; line-height:1.2;">
-                Onde errar não custa dinheiro.
-              </p>
+              <p class="solution-sub">Onde errar não custa dinheiro.</p>
               <ul class="clean-list">
-                <li><span class="accent-blue">•</span><span>Entrar como visitante, sem risco real</span></li>
-                <li><span class="accent-blue">•</span><span>Prática guiada + Modo Livre com IA</span></li>
-                <li><span class="accent-blue">•</span><span>LIA: tutora digital por chat, voz e vídeo</span></li>
+                <li><span class="clean-dot" aria-hidden="true"></span><span>Entrar como visitante, sem risco real</span></li>
+                <li><span class="clean-dot" aria-hidden="true"></span><span>Prática guiada + Modo Livre com IA</span></li>
+                <li><span class="clean-dot" aria-hidden="true"></span><span>LIA: tutora digital por chat, voz e vídeo</span></li>
               </ul>
             </div>
 
             <figure class="media-frame">
-              <img id="tela0Img" src="telas/imagens/01-tela-inicial-preteste.svg" alt="Tela real do Educa+ Digital" />
+              <div class="phone-stage">
+                <img id="tela0Img" src="telas/imagens/IMG-20261203-WA0033.jpg" alt="Tela real do Educa+ Digital" />
+              </div>
               <figcaption class="img-caption" id="tela0Legenda">
-                Captura do protótipo Educa+ Digital • tela de trilhas e entrada como visitante
+                Tela real do Educa+ Digital • celular simulado para treino seguro
               </figcaption>
             </figure>
           </div>
@@ -181,32 +183,34 @@
 
           <div class="split--demo">
             <figure class="media-frame">
-              <img id="tela1Img" src="telas/imagens/03-modo-livre-lia.svg" alt="Tela do Modo Livre e Acessibilidade" />
+              <div class="phone-stage">
+                <img id="tela1Img" src="telas/imagens/IMG-20261203-WA0035.jpg" alt="Tela do Modo Livre e LIA AI" />
+              </div>
               <figcaption class="img-caption" id="tela1Legenda">
-                Captura do protótipo • Modo Livre com simulação de golpe, LIA AI e acessibilidade
+                Tela real do Educa+ Digital • Modo Livre com simulação de golpe
               </figcaption>
             </figure>
 
-            <div style="display:flex; flex-direction:column; gap:16px;">
+            <div class="demo-steps">
               <article class="demo-card-row">
-                <span class="step-badge">01</span>
+                <span class="step-pill step-pill--green">01</span>
                 <div>
-                  <h3>Acessibilidade e trilhas (20s)</h3>
-                  <p>Letra maior, contraste, leitura em voz alta e Pix guiado sem dinheiro real.</p>
+                  <h3>Acessibilidade e trilhas</h3>
+                  <p>Letra maior, alto contraste, voz guiada e Pix simulado sem dinheiro real.</p>
                 </div>
               </article>
               <article class="demo-card-row">
-                <span class="step-badge">02</span>
+                <span class="step-pill step-pill--green">02</span>
                 <div>
-                  <h3>Modo Livre com golpe simulado (25s)</h3>
-                  <p>Identificar e reagir a uma situação suspeita no WhatsApp simulado.</p>
+                  <h3>Modo Livre com golpe simulado</h3>
+                  <p>Identificar e reagir a uma situação suspeita no WhatsApp.</p>
                 </div>
               </article>
               <article class="demo-card-row">
-                <span class="step-badge">03</span>
+                <span class="step-pill step-pill--green">03</span>
                 <div>
-                  <h3>LIA AI + Vídeo reserva (15s)</h3>
-                  <p>Orientação educativa ao vivo (com vídeo gravado do Modo Livre de plano B).</p>
+                  <h3>LIA AI em tempo real</h3>
+                  <p>Orientação educativa ao vivo durante o treino.</p>
                 </div>
               </article>
             </div>
@@ -217,7 +221,7 @@
           <span>07 / 12</span>
         </footer>
         <aside class="notes">
-          [Slide 7 — Felipe Euclides] Demonstração de 1 minuto. Deixar o MVP aberto e o vídeo gravado do Modo Livre pronto como plano B.
+          [Slide 7 — Felipe Euclides] Demonstração de 1 minuto (20s acessibilidade e trilhas / 25s Modo Livre / 15s LIA AI). Deixar o MVP aberto e o vídeo gravado do Modo Livre pronto como plano B.
         </aside>
       </section>
 
@@ -226,42 +230,42 @@
         <div class="slide-body">
           <h2>Uma arquitetura pensada para crescer.</h2>
 
-          <div class="arch-row">
-            <article class="card">
-              <h3>Web · Android · iOS</h3>
-              <p>Experiência compartilhada e responsiva.</p>
-            </article>
-            <div class="arch-arrow">→</div>
-            <article class="card">
-              <h3>Interface</h3>
-              <p>HTML · CSS · JavaScript (Figma, VS Code, GitHub).</p>
-            </article>
-            <div class="arch-arrow">→</div>
-            <article class="card card--blue">
-              <h3>Cloudflare Workers</h3>
-              <p>APIs, segurança e processamento em borda.</p>
-            </article>
-          </div>
+          <div class="arch-diagram">
+            <div class="arch-row">
+              <article class="card">
+                <h3>Web · Android · iOS</h3>
+                <p>Experiência compartilhada e responsiva.</p>
+              </article>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <article class="card">
+                <h3>Interface</h3>
+                <p>HTML · CSS · JavaScript para telas acessíveis e responsivas.</p>
+              </article>
+              <div class="arch-arrow" aria-hidden="true">→</div>
+              <article class="card card--blue">
+                <h3>Cloudflare Workers</h3>
+                <p>APIs, segurança e processamento em borda.</p>
+              </article>
+            </div>
 
-          <div class="arch-bottom">
-            <article class="card">
-              <h3>D1 · SQLite · Python</h3>
-              <p>Progresso salvo com segurança e suporte a serviços locais.</p>
-            </article>
-            <article class="card card--green">
-              <h3>Workers AI · Neural · Voz</h3>
-              <p>Simulações educativas e síntese de voz sem expor chaves no navegador.</p>
-            </article>
+            <div class="arch-bottom">
+              <article class="card">
+                <h3>D1 · SQLite · Python</h3>
+                <p>Progresso salvo com segurança e suporte a serviços locais.</p>
+              </article>
+              <article class="card card--green">
+                <h3>Workers AI · Neural · Voz</h3>
+                <p>Simulações educativas e síntese de voz sem expor chaves no navegador.</p>
+              </article>
+            </div>
           </div>
-
-          <p class="meta-note">Organização e documentação contínua no Notion e GitHub.</p>
         </div>
 
         <footer class="slide-footer">
           <span>08 / 12</span>
         </footer>
         <aside class="notes">
-          [Slide 8 — Matheus Martins] Apresente a stack e a arquitetura compartilhada entre Web, Android e iOS.
+          [Slide 8 — Matheus Martins] Apresente a stack e a arquitetura compartilhada entre Web, Android e iOS, com organização e documentação contínua via Figma, Notion, VS Code e GitHub.
         </aside>
       </section>
 
@@ -272,30 +276,28 @@
 
           <div class="grid-3">
             <article class="card">
-              <span class="step-badge">01</span>
-              <h3 style="margin-top:10px;">Achávamos</h3>
+              <span class="step-pill step-pill--muted">01</span>
+              <h3>Achávamos</h3>
               <p>Disponibilizar atividades seria suficiente para ensinar.</p>
             </article>
             <article class="card">
-              <span class="step-badge">02</span>
-              <h3 style="margin-top:10px;">Descobrimos</h3>
+              <span class="step-pill step-pill--muted">02</span>
+              <h3>Descobrimos</h3>
               <p>Dificuldade inicial no Modo Livre e atrito na etapa de cadastro.</p>
             </article>
             <article class="card card--green">
-              <span class="step-badge">03</span>
-              <h3 style="margin-top:10px;">Priorizamos</h3>
+              <span class="step-pill step-pill--green">03</span>
+              <h3>Priorizamos</h3>
               <p>Contextualizar a simulação e simplificar a entrada como visitante.</p>
             </article>
           </div>
-
-          <p class="meta-note">Aprendemos a trabalhar em equipe, documentar, testar e desenvolver com foco real em acessibilidade.</p>
         </div>
 
         <footer class="slide-footer">
           <span>09 / 12</span>
         </footer>
         <aside class="notes">
-          [Slide 9 — Matheus Martins] Destaque como os testes mudaram as prioridades técnicas e de experiência do grupo.
+          [Slide 9 — Matheus Martins] Destaque como os testes mudaram as prioridades técnicas e de experiência do grupo: aprendemos a trabalhar em equipe, documentar, testar e desenvolver com foco real em acessibilidade.
         </aside>
       </section>
 
@@ -306,24 +308,27 @@
 
           <div class="grid-3">
             <article class="card">
+              <span class="step-pill step-pill--blue">01</span>
               <h3>Validar</h3>
               <p>Ampliar o piloto presencial com pessoas idosas.</p>
             </article>
             <article class="card">
+              <span class="step-pill step-pill--blue">02</span>
               <h3>Distribuir</h3>
               <p>Levar a familiares, CRAS e centros de convivência.</p>
             </article>
             <article class="card">
+              <span class="step-pill step-pill--blue">03</span>
               <h3>Sustentar</h3>
               <p>Medir custo por treino, evoluir a IA e buscar parcerias.</p>
             </article>
           </div>
 
-          <article class="card card--blue" style="padding:18px 26px;">
-            <p style="margin:0; font-size:24px; font-weight:800; color:#092456; text-align:center;">
-              Acesso mais simples • transparência de dados • novas simulações
-            </p>
-          </article>
+          <div class="pill-strip">
+            <span class="soft-pill">Acesso mais simples</span>
+            <span class="soft-pill">Transparência de dados</span>
+            <span class="soft-pill">Novas simulações</span>
+          </div>
         </div>
 
         <footer class="slide-footer">
@@ -338,21 +343,17 @@
       <section>
         <div class="slide-body">
           <div class="closing-grid">
-            <div style="display:flex; flex-direction:column; gap:18px;">
-              <article class="card" style="padding:22px 26px;">
-                <p style="font-size:28px; font-weight:800; color:#092456; margin:0;">
-                  Uma mensagem afirma que seu CPF foi bloqueado e pede para você clicar em um link.
-                </p>
+            <div class="closing-copy">
+              <article class="card closing-prompt">
+                <p>Uma mensagem afirma que seu CPF foi bloqueado e pede para você clicar em um link.</p>
               </article>
 
-              <p style="font-size:34px; font-weight:900; color:#088A4B;">O que você faria?</p>
+              <p class="closing-question">O que você faria?</p>
 
               <h1>Antes de cair em um golpe,<br /><span class="accent-blue">aprenda a reconhecê-lo.</span></h1>
-
-              <p class="meta-note" style="font-size:20px !important;">Vamos levar esse treino a quem mais precisa. Obrigado!</p>
             </div>
 
-            <figure class="qr-card" style="margin:0;">
+            <figure class="qr-card">
               <div class="qr-box" id="qrSlot">
                 QR Code do App<br />(testar em Android e iPhone)
               </div>
@@ -367,16 +368,22 @@
           <span>11 / 12</span>
         </footer>
         <aside class="notes">
-          [Slide 11 — Enzo] Encerrar com: "Antes de cair em um golpe, aprenda a reconhecê-lo." Testar o QR Code em Android e iPhone antes da banca.
+          [Slide 11 — Enzo] Encerrar com: "Antes de cair em um golpe, aprenda a reconhecê-lo. Vamos levar esse treino a quem mais precisa. Obrigado!" Testar o QR Code em Android e iPhone antes da banca.
         </aside>
       </section>
 
       <!-- SLIDE 12 -->
       <section>
-        <div class="slide-body" style="justify-content:flex-start; padding-top:4px;">
-          <h2 style="font-size:38px;">Quadro de referências das fontes usadas</h2>
+        <div class="slide-body slide-body--top">
+          <h2 class="ref-title">Quadro de referências das fontes usadas</h2>
 
           <table class="ref-table" aria-label="Quadro de referências de fontes">
+            <colgroup>
+              <col class="ref-col-tipo" />
+              <col class="ref-col-org" />
+              <col class="ref-col-info" />
+              <col class="ref-col-url" />
+            </colgroup>
             <thead>
               <tr>
                 <th>Tipo</th>
@@ -434,7 +441,7 @@
           .map(
             (d) => `
             <article class="quote-card">
-              <p class="quote-text">“${d.fala}”</p>
+              <p class="quote-text">${d.fala}</p>
               <div class="quote-meta">${d.autor}</div>
             </article>
           `
@@ -450,14 +457,16 @@
           if (wrap) {
             wrap.innerHTML = `
               <figure class="persona-photo-frame">
-                <img src="${p.fotoReal}" alt="${p.fotoAlt || p.nome}" style="object-position:${p.fotoPosicao || "center center"};" />
+                <div class="persona-photo-shell">
+                  <img src="${p.fotoReal}" alt="${p.fotoAlt || p.nome}" style="object-position:${p.fotoPosicao || "center center"};" />
+                </div>
                 <figcaption class="img-caption">${p.fotoCredito || "Imagem ilustrativa de persona."}</figcaption>
               </figure>
               <div class="persona-info">
-                <article class="card" style="padding:20px 24px;">
-                  <h3 style="font-size:30px;">${p.nome}, ${p.idade}</h3>
-                  <p style="font-size:21px; color:#5A6D8A; margin-top:4px;">${p.perfil}</p>
-                  <p style="font-size:24px; font-weight:700; color:#092456; margin-top:12px;">${p.cenarioGolpe}</p>
+                <article class="card persona-story-card">
+                  <h3 class="persona-name">${p.nome}, ${p.idade}</h3>
+                  <p class="persona-profile">${p.perfil}</p>
+                  <p class="persona-scenario">${p.cenarioGolpe}</p>
                 </article>
                 <div class="persona-stat-box">
                   <span class="persona-stat-val">${p.statValor || ""}</span>
@@ -466,8 +475,8 @@
                     <span class="persona-stat-src">${p.statFonte || ""}</span>
                   </div>
                 </div>
-                <article class="card card--green" style="padding:16px 22px;">
-                  <p style="margin:0; font-size:21px; font-weight:700; color:#066D3B;"><strong>Objetivo:</strong> ${p.objetivo}</p>
+                <article class="card card--green persona-goal-card">
+                  <p class="persona-goal-text"><strong>Objetivo:</strong> ${p.objetivo}</p>
                 </article>
               </div>
             `;
@@ -501,7 +510,7 @@
           }
         } else if (qrCard) {
           qrCard.style.display = "none";
-          if (closingGrid) closingGrid.style.gridTemplateColumns = "1fr";
+          if (closingGrid) closingGrid.classList.add("closing-grid--solo");
         }
       }
 
@@ -532,6 +541,7 @@
       hash: true,
       keyboard: true,
       slideNumber: false,
+      controlsLayout: "edges",
       progress: true,
       autoSlide: 0,
       transition: "slide",
@@ -548,11 +558,11 @@
       if (!bg || typeof window.createGrainient !== "function") return;
 
       const grainient = window.createGrainient(bg, {
-        colors: ["#ffffff", "#eef6ff", "#bfdbfe", "#60a5fa", "#6ee7b7"],
+        colors: ["#ffffff", "#ffffff", "#f4f8ff", "#e2efff", "#e3f8ee"],
         angle: 55,
-        flow: 0.8,
-        silk: 0.35,
-        grainAmount: 0.08
+        flow: 0.55,
+        silk: 0.24,
+        grainAmount: 0.028
       });
 
       Reveal.on("ready", (ev) => grainient.setSlide(ev.indexh));
