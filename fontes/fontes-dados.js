@@ -24,9 +24,9 @@ window.EDUCA_FONTES = {
     },
     {
       categoria: "Imprensa",
-      orgao: "G1 • CNN Brasil • Agência Brasil • Ministério da Justiça",
+      orgao: "G1 • CNN Brasil",
       titulo: "Manchetes reais sobre golpes do falso familiar, falsas centrais bancárias e fraudes contra idosos.",
-      url: "g1.globo.com • ebc.com.br"
+      url: "g1.globo.com • cnnbrasil.com.br"
     },
     {
       categoria: "Imagens",

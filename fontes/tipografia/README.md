@@ -1,7 +1,7 @@
 # Tipografia da Apresentação — Educa+ Digital
 
 A apresentação carrega automaticamente via Google Fonts as mesmas famílias tipográficas do Educa+ Digital:
-- **Nunito** (títulos e destaques)
+- **Lexend** (títulos e destaques)
 - **Atkinson Hyperlegible** (leitura acessível para público 60+)
 - **Inter** (interface limpa e legibilidade tabular)
 
