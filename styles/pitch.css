@@ -69,9 +69,10 @@ body.reveal-viewport {
   inset: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
-  background-color: #ffffff;
+  background: linear-gradient(55deg, #ffffff 0%, #eef6ff 28%, #bfdbfe 58%, #60a5fa 82%, #6ee7b7 100%);
   overflow: hidden;
 }
 
@@ -81,6 +82,22 @@ body.reveal-viewport {
   display: block;
 }
 
+#dynamicBg.grainient-fallback {
+  background:
+    radial-gradient(circle at var(--g-pos-x, 22%) var(--g-pos-y, 28%), rgba(96, 165, 250, 0.55) 0%, transparent 56%),
+    radial-gradient(circle at calc(100% - var(--g-pos-x, 22%)) calc(100% - var(--g-pos-y, 28%)), rgba(110, 231, 183, 0.52) 0%, transparent 58%),
+    linear-gradient(var(--g-angle, 55deg), #ffffff 0%, #eef6ff 28%, #bfdbfe 62%, #60a5fa 88%, #6ee7b7 100%);
+  background-size: 160% 160%;
+  transition: background-position 0.6s ease;
+  animation: grainientFallbackDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes grainientFallbackDrift {
+  0% { background-position: 0% 25%; }
+  50% { background-position: 100% 70%; }
+  100% { background-position: 20% 100%; }
+}
+
 main.reveal,
 main.reveal.reveal-viewport,
 .reveal .backgrounds {
@@ -88,6 +105,11 @@ main.reveal.reveal-viewport,
   z-index: 1;
   background: transparent !important;
   color: var(--ink) !important;
+}
+
+.reveal .slide-background,
+.reveal .slide-background-content {
+  background: transparent !important;
 }
 
 .reveal .slides {
@@ -1132,9 +1154,730 @@ main.reveal.reveal-viewport,
   opacity: 0.88;
 }
 
+.mobile-nav {
+  display: none;
+}
+
+/* ============================================================================
+ * MODO RESPONSIVO ADAPTATIVO (Celular, Tablet e Redimensionamento Dinâmico)
+ * Ativado via classe html.is-responsive; mantém o palco 1600x900 intacto no desktop.
+ * ============================================================================ */
+html.is-responsive,
+html.is-responsive body,
+html.is-responsive body.reveal-viewport {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+html.is-responsive main.reveal,
+html.is-responsive main.reveal.reveal-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+html.is-responsive .fixed-topbar {
+  height: 6px;
+}
+
+html.is-responsive .fixed-logo {
+  top: 6px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100%;
+  height: calc(54px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) clamp(16px, 4vw, 32px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(9, 36, 86, 0.08);
+}
+
+html.is-responsive .fixed-logo--hidden {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+}
+
+html.is-responsive .fixed-logo .header-logo,
+html.is-responsive .header-logo {
+  height: 32px !important;
+  max-height: 32px !important;
+}
+
+html.is-responsive .reveal .slides {
+  position: relative !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  zoom: 1 !important;
+  pointer-events: auto !important;
+}
+
+html.is-responsive .reveal .slides > section {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: calc(68px + env(safe-area-inset-top, 0px)) 0 calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+html.is-responsive .reveal .slides > section:first-child {
+  padding-top: calc(20px + env(safe-area-inset-top, 0px)) !important;
+}
+
+html.is-responsive .reveal .slides > section[hidden] {
+  display: none !important;
+}
+
+html.is-responsive .reveal .slides > section:not(.present) {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html.is-responsive .reveal .slides > section.past {
+  transform: translate3d(-105%, 0, 0);
+}
+
+html.is-responsive .reveal .slides > section.future {
+  transform: translate3d(105%, 0, 0);
+}
+
+html.is-responsive .slide-body {
+  flex: 0 0 auto;
+  margin: auto 0;
+  width: 100%;
+  max-width: 960px;
+  align-self: center;
+  padding: 12px clamp(16px, 4.5vw, 40px) 24px;
+  gap: clamp(18px, 3vw, 26px);
+  overflow: visible;
+}
+
+html.is-responsive .slide-body--top {
+  margin: 0;
+}
+
+html.is-responsive .slide-footer {
+  display: none;
+}
+
+html.is-responsive .reveal .progress {
+  bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+  height: 4px;
+  z-index: 41;
+}
+
+html.is-responsive .mobile-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 42;
+  height: calc(62px + env(safe-area-inset-bottom, 0px));
+  padding: 0 clamp(14px, 4vw, 28px) env(safe-area-inset-bottom, 0px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(9, 36, 86, 0.09);
+  box-shadow: 0 -8px 24px rgba(9, 36, 86, 0.05);
+}
+
+html.is-responsive .mobile-nav-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(9, 36, 86, 0.14);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+html.is-responsive .mobile-nav-btn--primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+html.is-responsive .mobile-nav-btn:disabled {
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+html.is-responsive .mobile-nav-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+html.is-responsive .mobile-nav-counter {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tipografia e componentes fluidos */
+html.is-responsive .reveal h1 {
+  font-size: clamp(28px, 6.2vw, 44px);
+  line-height: 1.12;
+}
+
+html.is-responsive .reveal h2 {
+  font-size: clamp(24px, 5vw, 36px);
+  line-height: 1.16;
+}
+
+html.is-responsive .reveal h3 {
+  font-size: clamp(19px, 3.6vw, 24px);
+}
+
+html.is-responsive .reveal p,
+html.is-responsive .reveal li {
+  font-size: clamp(16px, 3vw, 20px);
+  line-height: 1.42;
+}
+
+html.is-responsive .slide-lead,
+html.is-responsive .solution-sub {
+  font-size: clamp(18px, 3.8vw, 26px) !important;
+  line-height: 1.3 !important;
+}
+
+html.is-responsive .reveal .cover-logo {
+  align-self: flex-start;
+  height: clamp(60px, 14vw, 94px);
+  max-height: 94px !important;
+  margin: 0 0 2px -2px !important;
+}
+
+html.is-responsive .split-copy {
+  gap: 16px;
+}
+
+html.is-responsive .card {
+  border-radius: 20px;
+  padding: clamp(18px, 3.5vw, 24px);
+}
+
+html.is-responsive .news-stack {
+  gap: 14px;
+}
+
+html.is-responsive .news-row {
+  padding: 16px 20px;
+  border-radius: 18px;
+}
+
+html.is-responsive .news-row h3 {
+  font-size: clamp(18px, 3.8vw, 23px);
+}
+
+html.is-responsive .news-outlet {
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+html.is-responsive .reveal .news-logo {
+  height: 19px;
+  max-height: 19px !important;
+}
+
+html.is-responsive .reveal .news-logo--cnn {
+  height: 24px;
+  max-height: 24px !important;
+}
+
+html.is-responsive .kpi-num--sm {
+  font-size: clamp(36px, 8vw, 48px);
+}
+
+html.is-responsive .kpi-label {
+  font-size: clamp(16px, 3vw, 19px) !important;
+}
+
+html.is-responsive .quote-card {
+  padding: 18px 20px 18px 24px;
+}
+
+html.is-responsive .quote-text {
+  font-size: clamp(16px, 3.2vw, 19px) !important;
+}
+
+html.is-responsive .reveal ul.clean-list li {
+  font-size: clamp(16.5px, 3.4vw, 21px);
+  gap: 12px;
+}
+
+html.is-responsive .clean-dot {
+  margin-top: 8px;
+}
+
+html.is-responsive .demo-steps {
+  gap: 14px;
+}
+
+html.is-responsive .demo-card-row {
+  padding: 16px 18px;
+  gap: 14px;
+  border-radius: 18px;
+  align-items: flex-start;
+}
+
+html.is-responsive .demo-card-row h3 {
+  font-size: clamp(18px, 3.6vw, 22px);
+}
+
+html.is-responsive .demo-card-row p {
+  font-size: clamp(15.5px, 3vw, 18.5px);
+}
+
+html.is-responsive .step-pill {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  font-size: 18px;
+}
+
+html.is-responsive .card .step-pill {
+  margin-bottom: 10px;
+}
+
+/* Imagens e capturas reais responsivas */
+html.is-responsive .reveal .web-stage img {
+  max-height: min(46dvh, 420px) !important;
+  border-radius: 34px 14px 34px 14px;
+}
+
+html.is-responsive .reveal .phone-stage img,
+html.is-responsive .reveal .split--demo .phone-stage img {
+  height: auto;
+  max-height: min(56dvh, 440px) !important;
+  width: auto;
+  max-width: 100%;
+  border-radius: 16px;
+}
+
+html.is-responsive .dual-phone-stage {
+  width: 100%;
+  gap: clamp(10px, 2.8vw, 20px);
+}
+
+html.is-responsive .reveal .dual-phone-stage img {
+  height: auto;
+  width: auto;
+  max-width: min(46%, 240px);
+  max-height: min(52dvh, 410px) !important;
+  border-radius: 14px;
+}
+
+/* Encerramento e QR Code responsivos */
+html.is-responsive .closing-copy {
+  gap: 16px;
+}
+
+html.is-responsive .closing-prompt {
+  padding: 18px 20px;
+}
+
+html.is-responsive .closing-alert-meta {
+  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html.is-responsive .reveal .closing-alert-icon {
+  width: 22px;
+  height: 22px;
+}
+
+html.is-responsive .closing-prompt p {
+  font-size: clamp(18px, 4.2vw, 24px) !important;
+}
+
+html.is-responsive .closing-question {
+  font-size: clamp(23px, 5.4vw, 30px) !important;
+}
+
+html.is-responsive .qr-card {
+  width: min(100%, 340px);
+  margin: 0 auto;
+  border-radius: 26px;
+  padding: 20px;
+}
+
+html.is-responsive .qr-box {
+  width: min(210px, 56vw);
+  height: min(210px, 56vw);
+  padding: 14px;
+  border-radius: 20px;
+}
+
+/* Personas e pílulas */
+html.is-responsive .persona-layout {
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 26px;
+}
+
+html.is-responsive .persona-photo-shell {
+  height: 350px;
+  border-radius: 110px 30px 110px 30px;
+}
+
+html.is-responsive .persona-photo-shell--alt {
+  border-radius: 30px 110px 30px 110px;
+}
+
+html.is-responsive .persona-info {
+  min-height: 0;
+  gap: 14px;
+}
+
+html.is-responsive .persona-name {
+  font-size: clamp(22px, 5vw, 28px) !important;
+}
+
+html.is-responsive .persona-profile {
+  font-size: clamp(15px, 3.2vw, 18px) !important;
+}
+
+html.is-responsive .persona-scenario {
+  font-size: clamp(17px, 3.8vw, 21px) !important;
+}
+
+html.is-responsive .persona-stat-box {
+  padding: 16px 18px;
+  gap: 14px;
+  border-radius: 18px;
+}
+
+html.is-responsive .persona-stat-val {
+  font-size: clamp(32px, 7.5vw, 42px);
+}
+
+html.is-responsive .persona-stat-text {
+  font-size: clamp(15.5px, 3.2vw, 18.5px) !important;
+}
+
+html.is-responsive .reveal h4.persona-goal-title {
+  font-size: clamp(19px, 4vw, 23px);
+}
+
+html.is-responsive .persona-goal-text {
+  font-size: clamp(15.5px, 3.2vw, 18.5px) !important;
+}
+
+html.is-responsive .split--cover,
+html.is-responsive .split--screen,
+html.is-responsive .split--demo,
+html.is-responsive .split--practice,
+html.is-responsive .closing-grid {
+  gap: 28px;
+}
+
+html.is-responsive .soft-pill {
+  font-size: clamp(14px, 3.4vw, 17px);
+  padding: 8px 16px;
+}
+
+html.is-responsive .tech-chips {
+  gap: 6px;
+  padding-top: 12px;
+}
+
+html.is-responsive .tech-chip {
+  font-size: 13px;
+  padding: 5px 10px 5px 7px;
+}
+
+html.is-responsive .tech-chip svg {
+  width: 17px;
+  height: 17px;
+}
+
+html.is-responsive .ref-title {
+  font-size: clamp(23px, 4.8vw, 32px) !important;
+}
+
+html.is-responsive .ref-col-tipo {
+  width: 22%;
+}
+
+html.is-responsive .ref-col-org {
+  width: 25%;
+}
+
+html.is-responsive .ref-col-info {
+  width: 34%;
+}
+
+html.is-responsive .ref-col-url {
+  width: 19%;
+}
+
+html.is-responsive .ref-cat {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+html.is-responsive .reveal table.ref-table th,
+html.is-responsive .reveal table.ref-table td {
+  padding: 11px 10px;
+}
+
+html.is-responsive .reveal table.ref-table td {
+  font-size: 14.5px;
+  overflow-wrap: anywhere;
+}
+
+html.is-responsive .reveal table.ref-table td:last-child {
+  font-size: 13px;
+}
+
+/* Breakpoints progressivos para tablet estreito e celular */
+@media (max-width: 860px) {
+  html.is-responsive .split--cover,
+  html.is-responsive .split--screen,
+  html.is-responsive .split--demo,
+  html.is-responsive .split--practice,
+  html.is-responsive .closing-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  html.is-responsive .split--practice .split-copy,
+  html.is-responsive .split--demo .split-copy {
+    order: -1;
+  }
+
+  html.is-responsive .arch-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  html.is-responsive .arch-arrow {
+    transform: rotate(90deg);
+    font-size: 24px;
+    line-height: 1;
+    padding: 2px 0;
+  }
+
+  html.is-responsive .arch-diagram {
+    gap: 16px;
+  }
+
+  html.is-responsive .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  html.is-responsive .grid-3 > :last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  html.is-responsive .persona-layout {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  html.is-responsive .persona-photo-shell {
+    width: min(100%, 280px);
+    height: 270px;
+    border-radius: 92px 26px 92px 26px;
+  }
+
+  html.is-responsive .persona-photo-shell--alt {
+    border-radius: 26px 92px 26px 92px;
+  }
+}
+
+@media (max-width: 640px) {
+  html.is-responsive .grid-3,
+  html.is-responsive .grid-2,
+  html.is-responsive .arch-bottom {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  html.is-responsive .grid-3 > :last-child:nth-child(3) {
+    grid-column: auto;
+  }
+
+  html.is-responsive .reveal table.ref-table,
+  html.is-responsive .reveal table.ref-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  html.is-responsive .reveal table.ref-table thead,
+  html.is-responsive .reveal table.ref-table colgroup {
+    display: none;
+  }
+
+  html.is-responsive .reveal table.ref-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(197, 215, 240, 0.85);
+    box-shadow: 0 8px 20px rgba(9, 36, 86, 0.05);
+  }
+
+  html.is-responsive .reveal table.ref-table td,
+  html.is-responsive .reveal table.ref-table td:first-child,
+  html.is-responsive .reveal table.ref-table td:last-child {
+    display: block;
+    width: 100%;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html.is-responsive .reveal table.ref-table td:last-child {
+    font-size: 13.5px;
+    padding-top: 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  html.is-responsive .mobile-nav-btn {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  html.is-responsive .persona-stat-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  html.is-responsive .fixed-logo {
+    height: calc(44px + env(safe-area-inset-top, 0px));
+  }
+
+  html.is-responsive .fixed-logo .header-logo,
+  html.is-responsive .header-logo {
+    height: 26px !important;
+    max-height: 26px !important;
+  }
+
+  html.is-responsive .mobile-nav {
+    height: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html.is-responsive .mobile-nav-btn {
+    min-height: 36px;
+    font-size: 14px;
+  }
+
+  html.is-responsive .reveal .progress {
+    bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html.is-responsive .reveal .slides > section {
+    padding: calc(52px + env(safe-area-inset-top, 0px)) 0 calc(56px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  html.is-responsive .reveal .slides > section:first-child {
+    padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  html.is-responsive .slide-body {
+    padding-top: 6px;
+    padding-bottom: 12px;
+    gap: 14px;
+  }
+
+  html.is-responsive .split-copy {
+    gap: 10px;
+  }
+
+  html.is-responsive .reveal .cover-logo {
+    height: 48px;
+    max-height: 48px !important;
+  }
+
+  html.is-responsive .reveal h1 {
+    font-size: clamp(22px, 3.4vw, 32px);
+  }
+
+  html.is-responsive .slide-lead,
+  html.is-responsive .solution-sub {
+    font-size: clamp(15px, 2.2vw, 19px) !important;
+  }
+}
+
+@media (min-width: 640px) and (max-height: 540px) and (orientation: landscape) {
+  html.is-responsive .split--cover,
+  html.is-responsive .split--screen,
+  html.is-responsive .split--practice,
+  html.is-responsive .split--demo,
+  html.is-responsive .closing-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  html.is-responsive .split--practice .split-copy,
+  html.is-responsive .split--demo .split-copy {
+    order: 0;
+  }
+
+  html.is-responsive .reveal .web-stage img,
+  html.is-responsive .reveal .phone-stage img,
+  html.is-responsive .reveal .split--demo .phone-stage img,
+  html.is-responsive .reveal .dual-phone-stage img {
+    max-height: 215px !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal .slides > section,
   .fixed-logo--animated {
+    transition: none !important;
+  }
+
+  #dynamicBg.grainient-fallback {
+    animation: none !important;
     transition: none !important;
   }
 }
@@ -1143,6 +1886,10 @@ main.reveal.reveal-viewport,
   * {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  .mobile-nav,
+  html.is-responsive .mobile-nav {
+    display: none !important;
   }
   .card,
   .news-row,

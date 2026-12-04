@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Educa+ Digital — Pitch</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
     window.tailwind = { config: { corePlugins: { preflight: false } } };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles/pitch.css?v=15" />
+  <link rel="stylesheet" href="styles/pitch.css?v=17" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -588,6 +588,18 @@
     </div>
   </main>
 
+  <nav class="mobile-nav" id="mobileNav" aria-label="Navegação entre slides">
+    <button type="button" class="mobile-nav-btn" id="mobilePrevBtn" aria-label="Slide anterior">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Anterior</span>
+    </button>
+    <span class="mobile-nav-counter" id="mobileSlideCounter" aria-live="polite">01 / 15</span>
+    <button type="button" class="mobile-nav-btn mobile-nav-btn--primary" id="mobileNextBtn" aria-label="Próximo slide">
+      <span>Próximo</span>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </nav>
+
   <script src="config/apresentacao-config.js"></script>
   <script src="personas/personas-dados.js"></script>
   <script src="telas/telas-dados.js"></script>
@@ -596,6 +608,7 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/zoom/zoom.js"></script>
+  <script src="scripts/grainient.js?v=3"></script>
 
   <script>
     (function hydratePitch() {
@@ -727,6 +740,19 @@
       }
     })();
 
+    const isPrintPdf = window.location.search.includes("print-pdf");
+
+    function isResponsiveViewport() {
+      if (isPrintPdf) return false;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      return w <= 1024 || h > w || h <= 540;
+    }
+
+    const initialResponsive = isResponsiveViewport();
+    document.documentElement.classList.toggle("is-responsive", initialResponsive);
+    document.body.classList.toggle("is-responsive", initialResponsive);
+
     Reveal.initialize({
       width: 1600,
       height: 900,
@@ -734,6 +760,10 @@
       minScale: 0.2,
       maxScale: 2.0,
       center: false,
+      disableLayout: initialResponsive,
+      scrollActivationWidth: null,
+      touch: !initialResponsive,
+      controls: !initialResponsive,
       hash: true,
       keyboard: true,
       slideNumber: false,
@@ -746,9 +776,7 @@
       backgroundTransition: "none",
       plugins: [RevealNotes, RevealZoom]
     });
-  </script>
-  <script src="scripts/grainient.js?v=2"></script>
-  <script>
+
     (function bindGrainientBackground() {
       const bg = document.getElementById("dynamicBg");
       if (!bg || typeof window.createGrainient !== "function") return;
@@ -761,8 +789,14 @@
         grainAmount: 0
       });
 
+      const initialIndex = typeof Reveal.getIndices === "function" ? (Reveal.getIndices()?.h ?? 0) : 0;
+      grainient.setSlide(initialIndex);
+
       Reveal.on("ready", (ev) => grainient.setSlide(ev.indexh));
       Reveal.on("slidechanged", (ev) => grainient.setSlide(ev.indexh));
+      if (typeof Reveal.isReady === "function" && Reveal.isReady()) {
+        grainient.setSlide(Reveal.getIndices?.().h ?? 0);
+      }
     })();
 
     (function bindLogoFade() {
@@ -775,6 +809,158 @@
 
       Reveal.on("ready", (ev) => syncLogo(ev.indexh));
       Reveal.on("slidechanged", (ev) => syncLogo(ev.indexh));
+      if (typeof Reveal.isReady === "function" && Reveal.isReady()) {
+        syncLogo(Reveal.getIndices?.().h ?? 0);
+      }
+    })();
+
+    (function bindResponsiveLayout() {
+      let currentResponsive = initialResponsive;
+      let rafPending = false;
+
+      const prevBtn = document.getElementById("mobilePrevBtn");
+      const nextBtn = document.getElementById("mobileNextBtn");
+      const counterEl = document.getElementById("mobileSlideCounter");
+      const slidesEl = document.querySelector(".reveal .slides");
+      const revealEl = document.querySelector("main.reveal");
+
+      function clearDesktopInlineLayout() {
+        if (slidesEl) {
+          ["width", "height", "left", "top", "right", "bottom", "transform", "zoom"].forEach((prop) => {
+            slidesEl.style[prop] = "";
+          });
+        }
+        document.querySelectorAll(".reveal .slides > section").forEach((sec) => {
+          sec.style.top = "";
+        });
+      }
+
+      function syncMobileNav(indexh) {
+        const total = typeof Reveal.getTotalSlides === "function" ? Reveal.getTotalSlides() : 15;
+        const idx = Number.isFinite(indexh) ? indexh : (Reveal.getIndices?.().h ?? 0);
+        const pad = (n) => String(n).padStart(2, "0");
+        if (counterEl) {
+          counterEl.textContent = `${pad(idx + 1)} / ${pad(total)}`;
+        }
+        if (prevBtn) prevBtn.disabled = idx <= 0;
+        if (nextBtn) nextBtn.disabled = idx >= total - 1;
+      }
+
+      function syncViewportMode(force) {
+        const nextResponsive = isResponsiveViewport();
+        document.documentElement.classList.toggle("is-responsive", nextResponsive);
+        document.body.classList.toggle("is-responsive", nextResponsive);
+
+        if (!force && nextResponsive === currentResponsive) return;
+        currentResponsive = nextResponsive;
+
+        if (typeof Reveal !== "undefined" && typeof Reveal.isReady === "function" && Reveal.isReady()) {
+          Reveal.configure({
+            disableLayout: nextResponsive,
+            touch: !nextResponsive,
+            controls: !nextResponsive,
+            controlsLayout: "edges",
+            center: false
+          });
+
+          if (nextResponsive) {
+            clearDesktopInlineLayout();
+            const current = Reveal.getCurrentSlide();
+            if (current) current.scrollTop = 0;
+          } else {
+            document.querySelectorAll(".reveal .slides > section").forEach((sec) => {
+              sec.scrollTop = 0;
+            });
+            Reveal.layout();
+          }
+
+          syncMobileNav(Reveal.getIndices?.().h ?? 0);
+        }
+      }
+
+      function scheduleSync() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          syncViewportMode(false);
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", () => Reveal.prev());
+      if (nextBtn) nextBtn.addEventListener("click", () => Reveal.next());
+
+      if (revealEl) {
+        let startX = 0;
+        let startY = 0;
+        let startTime = 0;
+        let tracking = false;
+
+        revealEl.addEventListener(
+          "touchstart",
+          (e) => {
+            if (!currentResponsive || e.touches.length !== 1) {
+              tracking = false;
+              return;
+            }
+            const tag = e.target?.tagName;
+            if (tag === "BUTTON" || tag === "A" || tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+              tracking = false;
+              return;
+            }
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            startTime = Date.now();
+            tracking = true;
+          },
+          { passive: true }
+        );
+
+        revealEl.addEventListener(
+          "touchend",
+          (e) => {
+            if (!tracking || !currentResponsive || !e.changedTouches.length) return;
+            tracking = false;
+            const dx = e.changedTouches[0].clientX - startX;
+            const dy = e.changedTouches[0].clientY - startY;
+            const dt = Date.now() - startTime;
+            if (dt < 700 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+              if (dx <= -56) Reveal.next();
+              else if (dx >= 56) Reveal.prev();
+            }
+          },
+          { passive: true }
+        );
+      }
+
+      window.addEventListener("resize", scheduleSync, { passive: true });
+      window.addEventListener("orientationchange", scheduleSync, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", scheduleSync, { passive: true });
+      }
+
+      function handleReady(indexh) {
+        syncViewportMode(isResponsiveViewport() !== currentResponsive);
+        if (currentResponsive) {
+          clearDesktopInlineLayout();
+          const current = Reveal.getCurrentSlide();
+          if (current) current.scrollTop = 0;
+        }
+        syncMobileNav(indexh);
+      }
+
+      Reveal.on("ready", (ev) => handleReady(ev.indexh));
+
+      if (typeof Reveal.isReady === "function" && Reveal.isReady()) {
+        handleReady(Reveal.getIndices?.().h ?? 0);
+      }
+
+      Reveal.on("slidechanged", (ev) => {
+        syncMobileNav(ev.indexh);
+        if (currentResponsive && ev.currentSlide) {
+          ev.currentSlide.scrollTop = 0;
+        }
+      });
     })();
   </script>
 </body>

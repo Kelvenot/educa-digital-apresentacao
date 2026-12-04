@@ -29,7 +29,11 @@
   `;
 
   const FRAG_SRC = `
-    precision highp float;
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+    #else
+      precision mediump float;
+    #endif
     varying vec2 v_uv;
 
     uniform vec2 u_res;
@@ -158,25 +162,91 @@
       options || {}
     );
 
+    let currentAngle = opts.angle;
+    let targetAngle = opts.angle;
+    let currentShift = 0.0;
+    let targetShift = 0.0;
+    let lastIndex = 0;
+    let rafId = 0;
+    let destroyed = false;
+    const reducedMotion =
+      global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function applyFallbackSlide(indexh) {
+      const idx = Number.isFinite(indexh) ? indexh : 0;
+      const angle = opts.angle + ((idx % 6) - 2.5) * 14;
+      const px = 22 + ((idx * 17) % 56);
+      const py = 28 + ((idx * 13) % 44);
+      container.style.setProperty("--g-angle", `${angle}deg`);
+      container.style.setProperty("--g-pos-x", `${px}%`);
+      container.style.setProperty("--g-pos-y", `${py}%`);
+    }
+
+    function activateCssFallback() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      destroyed = true;
+      container.innerHTML = "";
+      container.classList.add("grainient-fallback");
+      applyFallbackSlide(lastIndex);
+    }
+
+    const controller = {
+      setSlide: function (indexh) {
+        const idx = Number.isFinite(indexh) ? indexh : 0;
+        lastIndex = idx;
+        if (destroyed) {
+          applyFallbackSlide(idx);
+          return;
+        }
+        targetAngle = opts.angle + ((idx % 6) - 2.5) * 14;
+        targetShift = idx * 0.42;
+        if (reducedMotion && typeof controller._renderNow === "function") {
+          currentAngle = targetAngle;
+          currentShift = targetShift;
+          controller._renderNow();
+        }
+      }
+    };
+
     const canvas = document.createElement("canvas");
     canvas.className = "grainient-canvas";
     canvas.setAttribute("aria-hidden", "true");
+    container.classList.remove("grainient-fallback");
     container.innerHTML = "";
     container.appendChild(canvas);
 
-    const gl =
-      canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" }) ||
-      canvas.getContext("experimental-webgl", { alpha: false });
+    let gl = null;
+    try {
+      gl =
+        canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" }) ||
+        canvas.getContext("experimental-webgl", { alpha: false });
+    } catch (_) {
+      gl = null;
+    }
 
     if (!gl) {
-      // Graceful CSS fallback if WebGL is unavailable
-      container.style.background = `linear-gradient(${opts.angle}deg, ${opts.colors.join(", ")})`;
-      return { setSlide: function () {} };
+      activateCssFallback();
+      return controller;
     }
+
+    canvas.addEventListener(
+      "webglcontextlost",
+      function (e) {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        activateCssFallback();
+      },
+      false
+    );
 
     const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
     const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC);
-    if (!vs || !fs) return { setSlide: function () {} };
+    if (!vs || !fs) {
+      activateCssFallback();
+      return controller;
+    }
 
     const prog = gl.createProgram();
     gl.attachShader(prog, vs);
@@ -184,7 +254,8 @@
     gl.linkProgram(prog);
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
       console.warn("Grainient program link error:", gl.getProgramInfoLog(prog));
-      return { setSlide: function () {} };
+      activateCssFallback();
+      return controller;
     }
     gl.useProgram(prog);
 
@@ -227,21 +298,18 @@
     gl.uniform1f(loc.silk, opts.silk);
     gl.uniform1f(loc.grain, opts.grainAmount);
 
-    let currentAngle = opts.angle;
-    let targetAngle = opts.angle;
-    let currentShift = 0.0;
-    let targetShift = 0.0;
-    let rafId = 0;
-    let startTime = performance.now();
+    const startTime = performance.now();
     let lastTime = startTime;
-    const reducedMotion =
-      global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const viewportDims = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+    const maxDim = Math.min(2048, viewportDims && viewportDims[0] ? viewportDims[0] : 2048);
 
     function resize() {
-      // Render silky gradient at full native resolution (up to 1.5x HiDPI) with zero pixelation
+      // Render silky gradient at full native resolution (up to 1.5x HiDPI, capped for mobile GPUs)
       const scale = Math.min(global.devicePixelRatio || 1, 1.5);
-      const w = Math.max(1, Math.floor(container.clientWidth * scale));
-      const h = Math.max(1, Math.floor(container.clientHeight * scale));
+      const cw = container.clientWidth || global.innerWidth || 1;
+      const ch = container.clientHeight || global.innerHeight || 1;
+      const w = Math.min(maxDim, Math.max(1, Math.floor(cw * scale)));
+      const h = Math.min(maxDim, Math.max(1, Math.floor(ch * scale)));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -251,6 +319,7 @@
     }
 
     function render(now) {
+      if (destroyed) return;
       resize();
       const dt = Math.min((now - lastTime) * 0.001, 0.05);
       lastTime = now;
@@ -264,35 +333,41 @@
       gl.uniform1f(loc.shift, currentShift);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      if (!reducedMotion && !document.hidden) {
+      if (!reducedMotion && !document.hidden && !destroyed) {
         rafId = requestAnimationFrame(render);
       }
     }
 
+    controller._renderNow = function () {
+      render(performance.now());
+    };
+
     function start() {
+      if (destroyed) return;
       if (rafId) cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(render);
     }
 
-    global.addEventListener("resize", resize, { passive: true });
+    function onViewportChange() {
+      if (destroyed) return;
+      resize();
+      if (reducedMotion) {
+        render(performance.now());
+      }
+    }
+
+    global.addEventListener("resize", onViewportChange, { passive: true });
+    global.addEventListener("orientationchange", onViewportChange, { passive: true });
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener("resize", onViewportChange, { passive: true });
+    }
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && !reducedMotion) start();
+      if (!document.hidden && !reducedMotion && !destroyed) start();
     });
 
     start();
 
-    return {
-      setSlide: function (indexh) {
-        const idx = Number.isFinite(indexh) ? indexh : 0;
-        targetAngle = opts.angle + ((idx % 6) - 2.5) * 14;
-        targetShift = idx * 0.42;
-        if (reducedMotion) {
-          currentAngle = targetAngle;
-          currentShift = targetShift;
-          render(performance.now());
-        }
-      }
-    };
+    return controller;
   }
 
   global.createGrainient = createGrainient;
