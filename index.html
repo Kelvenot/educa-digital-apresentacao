@@ -618,18 +618,18 @@
       plugins: [RevealNotes, RevealZoom]
     });
   </script>
-  <script src="scripts/grainient.js"></script>
+  <script src="scripts/grainient.js?v=2"></script>
   <script>
     (function bindGrainientBackground() {
       const bg = document.getElementById("dynamicBg");
       if (!bg || typeof window.createGrainient !== "function") return;
 
       const grainient = window.createGrainient(bg, {
-        colors: ["#ffffff", "#ffffff", "#f4f8ff", "#e2efff", "#e3f8ee"],
+        colors: ["#ffffff", "#eef6ff", "#bfdbfe", "#60a5fa", "#6ee7b7"],
         angle: 55,
-        flow: 0.55,
-        silk: 0.24,
-        grainAmount: 0.028
+        flow: 0.8,
+        silk: 0.35,
+        grainAmount: 0
       });
 
       Reveal.on("ready", (ev) => grainient.setSlide(ev.indexh));

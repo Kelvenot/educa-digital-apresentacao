@@ -238,8 +238,8 @@
       global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function resize() {
-      // Render soft gradient at 0.5x CSS resolution (upscaled smoothly by GPU) for 60fps slide transitions
-      const scale = 0.5;
+      // Render silky gradient at full native resolution (up to 1.5x HiDPI) with zero pixelation
+      const scale = Math.min(global.devicePixelRatio || 1, 1.5);
       const w = Math.max(1, Math.floor(container.clientWidth * scale));
       const h = Math.max(1, Math.floor(container.clientHeight * scale));
       if (canvas.width !== w || canvas.height !== h) {
