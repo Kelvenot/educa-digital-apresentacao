@@ -136,34 +136,37 @@ main.reveal.reveal-viewport,
   pointer-events: none;
 }
 
-/* Logo oficial do Educa+ Digital com transição fluida em arco da capa para o topo direito */
+/* Logo oficial do Educa+ Digital fixa no topo direito com fade-in/fade-out suave */
 .fixed-logo {
   position: fixed !important;
   top: clamp(18px, 2.4vh, 26px) !important;
   right: clamp(28px, 5.1vw, 84px) !important;
   z-index: 40 !important;
-  transform-origin: 100% 0;
-  will-change: transform, filter;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
-  transition: filter 0.6s ease;
 }
 
-.fixed-logo--cover {
-  filter: drop-shadow(0 12px 24px rgba(9, 36, 86, 0.14));
+.fixed-logo--hidden {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
 }
 
-.cover-logo-slot {
+.reveal .cover-logo {
   height: 112px;
-  width: 388px;
-  margin-left: -3px;
-  margin-bottom: 4px;
-  flex: 0 0 auto;
+  max-height: 112px !important;
+  width: auto;
+  margin: 0 0 4px -3px !important;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 12px 24px rgba(9, 36, 86, 0.14));
 }
 
 .fixed-logo .header-logo,
 .header-logo {
-  height: clamp(64px, min(12.4vh, 7.2vw), 112px) !important;
-  max-height: 112px !important;
+  height: clamp(32px, min(6.2vh, 3.6vw), 64px) !important;
+  max-height: 64px !important;
   width: auto !important;
   margin: 0 !important;
   object-fit: contain;
@@ -373,7 +376,7 @@ main.reveal.reveal-viewport,
 .news-outlet {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 900;
@@ -383,20 +386,18 @@ main.reveal.reveal-viewport,
   margin-bottom: 8px;
 }
 
-.news-brand {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 24px;
-  flex: 0 0 auto;
-}
-
-.news-brand svg {
-  height: 24px;
+.reveal .news-logo {
+  height: 22px;
+  max-height: 22px !important;
   width: auto;
   display: block;
-  border-radius: 6px;
-  box-shadow: 0 2px 6px rgba(9, 36, 86, 0.14);
+  margin: 0 !important;
+  object-fit: contain;
+}
+
+.reveal .news-logo--cnn {
+  height: 26px;
+  max-height: 26px !important;
 }
 
 .news-row h3 {
@@ -485,8 +486,8 @@ main.reveal.reveal-viewport,
   max-width: 100%;
   max-height: 620px !important;
   object-fit: contain;
-  border-radius: 42px;
-  box-shadow: 0 28px 60px rgba(9, 36, 86, 0.2), 0 4px 14px rgba(9, 36, 86, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 24px 52px rgba(9, 36, 86, 0.18), 0 4px 12px rgba(9, 36, 86, 0.08);
   display: block;
   margin: 0 !important;
 }
@@ -498,7 +499,7 @@ main.reveal.reveal-viewport,
 .reveal .split--demo .phone-stage img {
   height: 575px;
   max-height: 575px !important;
-  border-radius: 40px;
+  border-radius: 18px;
 }
 
 .split--cover {
@@ -539,7 +540,7 @@ main.reveal.reveal-viewport,
 }
 
 .dual-phone-stage {
-  padding: 12px 0;
+  padding: 0;
   background: transparent;
   border: none;
   box-shadow: none;
@@ -555,18 +556,10 @@ main.reveal.reveal-viewport,
   max-width: 47%;
   max-height: 530px !important;
   object-fit: contain;
-  border-radius: 38px;
-  box-shadow: 0 26px 56px rgba(9, 36, 86, 0.2), 0 4px 14px rgba(9, 36, 86, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 24px 52px rgba(9, 36, 86, 0.18), 0 4px 12px rgba(9, 36, 86, 0.08);
   display: block;
   margin: 0 !important;
-}
-
-.reveal .dual-phone-stage img:first-child {
-  transform: translateY(-10px);
-}
-
-.reveal .dual-phone-stage img:last-child {
-  transform: translateY(12px);
 }
 
 .img-caption {

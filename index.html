@@ -18,11 +18,11 @@
     window.tailwind = { config: { corePlugins: { preflight: false } } };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles/pitch.css?v=12" />
+  <link rel="stylesheet" href="styles/pitch.css?v=13" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
-  <div class="fixed-logo" id="fixedLogo">
+  <div class="fixed-logo fixed-logo--hidden" id="fixedLogo">
     <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
   </div>
   <div id="dynamicBg" aria-hidden="true"></div>
@@ -33,7 +33,7 @@
         <div class="slide-body">
           <div class="split--cover">
             <div class="split-copy">
-              <div class="cover-logo-slot" id="coverLogoSlot" aria-hidden="true"></div>
+              <img class="cover-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
               <h1>Autonomia digital<br /><span class="accent-blue">para pessoas idosas.</span></h1>
               <p class="slide-lead">
                 Treino prático em um celular simulado para reconhecer golpes antes que aconteçam.
@@ -600,12 +600,12 @@
       function getNewsIcon(veiculo) {
         const key = String(veiculo || "").toLowerCase();
         if (key.includes("g1")) {
-          return `<span class="news-brand" aria-hidden="true"><svg viewBox="0 0 36 24" fill="none"><rect width="36" height="24" rx="6" fill="#C4170C"/><text x="18" y="16.8" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#FFFFFF">g1</text></svg></span>`;
+          return `<img class="news-logo" src="assets/icones/g1.svg" alt="g1" />`;
         }
         if (key.includes("cnn")) {
-          return `<span class="news-brand" aria-hidden="true"><svg viewBox="0 0 46 24" fill="none"><rect width="46" height="24" rx="6" fill="#CC0000"/><text x="23" y="16.2" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="900" letter-spacing="0.4" fill="#FFFFFF">CNN</text></svg></span>`;
+          return `<img class="news-logo news-logo--cnn" src="assets/icones/cnn-brasil.svg" alt="CNN Brasil" />`;
         }
-        return `<span class="news-brand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#0B5ED7"/><path d="M6 8h12M6 12h12M6 16h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+        return "";
       }
 
       const manchetesEl = document.getElementById("manchetesStack");
@@ -615,7 +615,7 @@
           .map(
             (m) => `
             <article class="news-row">
-              <div class="news-outlet">${getNewsIcon(m.veiculo)}<span>${m.veiculo} · ${m.secao}</span></div>
+              <div class="news-outlet">${getNewsIcon(m.veiculo)}<span>${m.secao}</span></div>
               <h3>${m.titulo}</h3>
             </article>
           `
@@ -761,123 +761,16 @@
       Reveal.on("slidechanged", (ev) => grainient.setSlide(ev.indexh));
     })();
 
-    (function bindLogoTransition() {
+    (function bindLogoFade() {
       const logo = document.getElementById("fixedLogo");
-      const slot = document.getElementById("coverLogoSlot");
-      const slidesEl = document.querySelector(".reveal .slides");
-      const coverSection = slot?.closest("section");
-      if (!logo || !slot || !slidesEl || !coverSection) return;
+      if (!logo) return;
 
-      const reducedMotion =
-        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const PARKED_SCALE = 0.52;
-      let baseRect = null;
-      let activeAnim = null;
-      let lastIndex = null;
-      let currentPose = { dx: 0, dy: 0, s: PARKED_SCALE };
-
-      function toTransform(p) {
-        return `translate3d(${p.dx.toFixed(2)}px, ${p.dy.toFixed(2)}px, 0px) scale(${p.s.toFixed(4)})`;
+      function syncLogo(indexh) {
+        logo.classList.toggle("fixed-logo--hidden", indexh === 0);
       }
 
-      function measureBase() {
-        if (activeAnim) {
-          activeAnim.cancel();
-          activeAnim = null;
-        }
-        logo.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
-        baseRect = logo.getBoundingClientRect();
-      }
-
-      function computeCoverPose() {
-        if (!baseRect || !baseRect.height) measureBase();
-        let x = 0;
-        let y = 0;
-        let el = slot;
-        while (el && el !== coverSection) {
-          x += el.offsetLeft;
-          y += el.offsetTop;
-          el = el.offsetParent;
-        }
-        const revealScale = typeof Reveal.getScale === "function" ? Reveal.getScale() : 1;
-        const slidesRect = slidesEl.getBoundingClientRect();
-        const targetLeft = slidesRect.left + x * revealScale;
-        const targetTop = slidesRect.top + y * revealScale;
-        const targetHeight = slot.offsetHeight * revealScale;
-        const s = targetHeight / baseRect.height;
-        const targetRight = targetLeft + baseRect.width * s;
-
-        return {
-          dx: targetRight - baseRect.right,
-          dy: targetTop - baseRect.top,
-          s
-        };
-      }
-
-      function applyPose(indexh, animate) {
-        const isCover = indexh === 0;
-        const wasCover = lastIndex === 0;
-        lastIndex = indexh;
-
-        if (!animate || !baseRect) {
-          measureBase();
-        }
-
-        const target = isCover ? computeCoverPose() : { dx: 0, dy: 0, s: PARKED_SCALE };
-        logo.classList.toggle("fixed-logo--cover", isCover);
-
-        if (!animate || reducedMotion || isCover === wasCover || typeof logo.animate !== "function") {
-          if (activeAnim) {
-            activeAnim.cancel();
-            activeAnim = null;
-          }
-          logo.style.transform = toTransform(target);
-          currentPose = target;
-          return;
-        }
-
-        if (activeAnim) {
-          activeAnim.cancel();
-          activeAnim = null;
-        }
-
-        // Arco orgânico suave (elevação sutil no meio do trajeto)
-        const from = currentPose;
-        const mid = {
-          dx: from.dx + (target.dx - from.dx) * 0.48,
-          dy: Math.min(from.dy, target.dy) - (isCover ? 18 : 24) + Math.abs(target.dy - from.dy) * 0.22,
-          s: from.s + (target.s - from.s) * 0.45
-        };
-
-        activeAnim = logo.animate(
-          [
-            { transform: toTransform(from), offset: 0 },
-            { transform: toTransform(mid), offset: 0.44 },
-            { transform: toTransform(target), offset: 1 }
-          ],
-          {
-            duration: 840,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            fill: "forwards"
-          }
-        );
-
-        activeAnim.onfinish = () => {
-          logo.style.transform = toTransform(target);
-          currentPose = target;
-          activeAnim = null;
-        };
-        currentPose = target;
-      }
-
-      Reveal.on("ready", (ev) => applyPose(ev.indexh, false));
-      Reveal.on("slidechanged", (ev) => applyPose(ev.indexh, true));
-      Reveal.on("resize", () => applyPose(Reveal.getIndices().h, false));
-      window.addEventListener("resize", () => applyPose(Reveal.getIndices().h, false), { passive: true });
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => applyPose(Reveal.getIndices().h, false));
-      }
+      Reveal.on("ready", (ev) => syncLogo(ev.indexh));
+      Reveal.on("slidechanged", (ev) => syncLogo(ev.indexh));
     })();
   </script>
 </body>
