@@ -136,14 +136,25 @@ main.reveal.reveal-viewport,
   pointer-events: none;
 }
 
-/* Logo oficial do Educa+ Digital alinhada à coluna direita dos slides */
+/* Logo oficial do Educa+ Digital com transição fluida da capa para o topo direito */
 .fixed-logo {
   position: fixed !important;
   top: clamp(18px, 2.4vh, 26px) !important;
   right: clamp(28px, 5.1vw, 84px) !important;
   z-index: 40 !important;
-  transform: none !important;
+  transform-origin: 0 0;
+  will-change: transform;
   pointer-events: none;
+}
+
+.fixed-logo--animated {
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cover-logo-slot {
+  height: 82px;
+  width: 284px;
+  flex: 0 0 auto;
 }
 
 .fixed-logo .header-logo,
@@ -379,11 +390,11 @@ main.reveal.reveal-viewport,
   padding: 7px 16px;
   border-radius: 999px;
   background: var(--glass-bg-green);
-  border: 1px solid rgba(8, 138, 75, 0.22);
+  border: 1px solid rgba(7, 122, 66, 0.28);
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 900;
-  color: var(--green);
+  color: #044d2a;
   letter-spacing: 0.04em;
 }
 
@@ -670,11 +681,24 @@ main.reveal.reveal-viewport,
   padding: 18px 24px;
 }
 
+.reveal h4.persona-goal-title {
+  font-family: var(--font-heading);
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  text-shadow: none;
+  color: #055930;
+  margin: 0 0 6px;
+}
+
 .persona-goal-text {
   margin: 0 !important;
-  font-size: 21px !important;
-  font-weight: 700;
-  color: var(--green-dark) !important;
+  font-size: 20px !important;
+  font-weight: 600;
+  line-height: 1.35 !important;
+  color: var(--ink) !important;
 }
 
 /* Lista limpa alinhada sem herança de margem do Reveal.js */
@@ -722,17 +746,17 @@ main.reveal.reveal-viewport,
 
 .step-pill--green {
   background: var(--surface-green);
-  color: var(--green);
+  color: #044d2a;
 }
 
 .step-pill--blue {
   background: var(--surface-blue);
-  color: var(--blue);
+  color: #073c8c;
 }
 
 .step-pill--muted {
-  background: rgba(9, 36, 86, 0.06);
-  color: var(--muted);
+  background: rgba(9, 36, 86, 0.08);
+  color: var(--ink-secondary);
 }
 
 .card .step-pill {
@@ -1066,7 +1090,7 @@ main.reveal.reveal-viewport,
   padding: 5px 11px;
   border-radius: 999px;
   background: var(--surface-blue);
-  color: var(--blue);
+  color: #073c8c;
   font-family: var(--font-heading);
   font-size: 13px;
   font-weight: 900;
@@ -1099,7 +1123,8 @@ main.reveal.reveal-viewport,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal .slides > section {
+  .reveal .slides > section,
+  .fixed-logo--animated {
     transition: none !important;
   }
 }

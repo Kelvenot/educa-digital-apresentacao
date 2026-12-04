@@ -18,11 +18,11 @@
     window.tailwind = { config: { corePlugins: { preflight: false } } };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles/pitch.css?v=8" />
+  <link rel="stylesheet" href="styles/pitch.css?v=10" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
-  <div class="fixed-logo">
+  <div class="fixed-logo" id="fixedLogo">
     <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
   </div>
   <div id="dynamicBg" aria-hidden="true"></div>
@@ -33,7 +33,7 @@
         <div class="slide-body">
           <div class="split--cover">
             <div class="split-copy">
-              <span class="focus-pill">EDUCA+ DIGITAL</span>
+              <div class="cover-logo-slot" id="coverLogoSlot" aria-hidden="true"></div>
               <h1>Autonomia digital<br /><span class="accent-blue">para pessoas idosas.</span></h1>
               <p class="slide-lead">
                 Treino prático em um celular simulado para reconhecer golpes antes que aconteçam.
@@ -655,7 +655,8 @@
                   </div>
                 </div>
                 <article class="card card--green persona-goal-card">
-                  <p class="persona-goal-text"><strong>Objetivo:</strong> ${p.objetivo}</p>
+                  <h4 class="persona-goal-title">Objetivo</h4>
+                  <p class="persona-goal-text">${p.objetivo}</p>
                 </article>
               </div>
             `;
@@ -747,6 +748,67 @@
 
       Reveal.on("ready", (ev) => grainient.setSlide(ev.indexh));
       Reveal.on("slidechanged", (ev) => grainient.setSlide(ev.indexh));
+    })();
+
+    (function bindLogoTransition() {
+      const logo = document.getElementById("fixedLogo");
+      const slot = document.getElementById("coverLogoSlot");
+      const slidesEl = document.querySelector(".reveal .slides");
+      const coverSection = slot?.closest("section");
+      if (!logo || !slot || !slidesEl || !coverSection) return;
+
+      let parkedRect = null;
+
+      function measureParked() {
+        logo.classList.remove("fixed-logo--animated");
+        logo.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+        parkedRect = logo.getBoundingClientRect();
+      }
+
+      function computeCoverTransform() {
+        if (!parkedRect || !parkedRect.height) measureParked();
+        let x = 0;
+        let y = 0;
+        let el = slot;
+        while (el && el !== coverSection) {
+          x += el.offsetLeft;
+          y += el.offsetTop;
+          el = el.offsetParent;
+        }
+        const scale = typeof Reveal.getScale === "function" ? Reveal.getScale() : 1;
+        const slidesRect = slidesEl.getBoundingClientRect();
+        const targetLeft = slidesRect.left + x * scale;
+        const targetTop = slidesRect.top + y * scale;
+        const targetHeight = slot.offsetHeight * scale;
+
+        const dx = targetLeft - parkedRect.left;
+        const dy = targetTop - parkedRect.top;
+        const ratio = targetHeight / parkedRect.height;
+        return `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0px) scale(${ratio.toFixed(4)})`;
+      }
+
+      function positionLogo(indexh, animate) {
+        if (!animate) {
+          measureParked();
+        } else {
+          logo.classList.add("fixed-logo--animated");
+        }
+
+        if (indexh === 0) {
+          logo.style.transform = computeCoverTransform();
+        } else {
+          logo.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+        }
+
+        if (!animate) {
+          requestAnimationFrame(() => logo.classList.add("fixed-logo--animated"));
+        }
+      }
+
+      Reveal.on("ready", (ev) => positionLogo(ev.indexh, false));
+      Reveal.on("slidechanged", (ev) => positionLogo(ev.indexh, true));
+      Reveal.on("resize", () => positionLogo(Reveal.getIndices().h, false));
+      window.addEventListener("resize", () => positionLogo(Reveal.getIndices().h, false), { passive: true });
     })();
   </script>
 </body>
