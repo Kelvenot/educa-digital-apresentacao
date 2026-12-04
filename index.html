@@ -18,7 +18,7 @@
     window.tailwind = { config: { corePlugins: { preflight: false } } };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles/pitch.css?v=11" />
+  <link rel="stylesheet" href="styles/pitch.css?v=12" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -768,16 +768,30 @@
       const coverSection = slot?.closest("section");
       if (!logo || !slot || !slidesEl || !coverSection) return;
 
-      let parkedRect = null;
+      const reducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function measureParked() {
-        logo.classList.remove("fixed-logo--animated");
-        logo.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
-        parkedRect = logo.getBoundingClientRect();
+      const PARKED_SCALE = 0.52;
+      let baseRect = null;
+      let activeAnim = null;
+      let lastIndex = null;
+      let currentPose = { dx: 0, dy: 0, s: PARKED_SCALE };
+
+      function toTransform(p) {
+        return `translate3d(${p.dx.toFixed(2)}px, ${p.dy.toFixed(2)}px, 0px) scale(${p.s.toFixed(4)})`;
       }
 
-      function computeCoverTransform() {
-        if (!parkedRect || !parkedRect.height) measureParked();
+      function measureBase() {
+        if (activeAnim) {
+          activeAnim.cancel();
+          activeAnim = null;
+        }
+        logo.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+        baseRect = logo.getBoundingClientRect();
+      }
+
+      function computeCoverPose() {
+        if (!baseRect || !baseRect.height) measureBase();
         let x = 0;
         let y = 0;
         let el = slot;
@@ -786,40 +800,84 @@
           y += el.offsetTop;
           el = el.offsetParent;
         }
-        const scale = typeof Reveal.getScale === "function" ? Reveal.getScale() : 1;
+        const revealScale = typeof Reveal.getScale === "function" ? Reveal.getScale() : 1;
         const slidesRect = slidesEl.getBoundingClientRect();
-        const targetLeft = slidesRect.left + x * scale;
-        const targetTop = slidesRect.top + y * scale;
-        const targetHeight = slot.offsetHeight * scale;
+        const targetLeft = slidesRect.left + x * revealScale;
+        const targetTop = slidesRect.top + y * revealScale;
+        const targetHeight = slot.offsetHeight * revealScale;
+        const s = targetHeight / baseRect.height;
+        const targetRight = targetLeft + baseRect.width * s;
 
-        const dx = targetLeft - parkedRect.left;
-        const dy = targetTop - parkedRect.top;
-        const ratio = targetHeight / parkedRect.height;
-        return `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0px) scale(${ratio.toFixed(4)})`;
+        return {
+          dx: targetRight - baseRect.right,
+          dy: targetTop - baseRect.top,
+          s
+        };
       }
 
-      function positionLogo(indexh, animate) {
-        if (!animate) {
-          measureParked();
-        } else {
-          logo.classList.add("fixed-logo--animated");
+      function applyPose(indexh, animate) {
+        const isCover = indexh === 0;
+        const wasCover = lastIndex === 0;
+        lastIndex = indexh;
+
+        if (!animate || !baseRect) {
+          measureBase();
         }
 
-        if (indexh === 0) {
-          logo.style.transform = computeCoverTransform();
-        } else {
-          logo.style.transform = "translate3d(0px, 0px, 0px) scale(1)";
+        const target = isCover ? computeCoverPose() : { dx: 0, dy: 0, s: PARKED_SCALE };
+        logo.classList.toggle("fixed-logo--cover", isCover);
+
+        if (!animate || reducedMotion || isCover === wasCover || typeof logo.animate !== "function") {
+          if (activeAnim) {
+            activeAnim.cancel();
+            activeAnim = null;
+          }
+          logo.style.transform = toTransform(target);
+          currentPose = target;
+          return;
         }
 
-        if (!animate) {
-          requestAnimationFrame(() => logo.classList.add("fixed-logo--animated"));
+        if (activeAnim) {
+          activeAnim.cancel();
+          activeAnim = null;
         }
+
+        // Arco orgânico suave (elevação sutil no meio do trajeto)
+        const from = currentPose;
+        const mid = {
+          dx: from.dx + (target.dx - from.dx) * 0.48,
+          dy: Math.min(from.dy, target.dy) - (isCover ? 18 : 24) + Math.abs(target.dy - from.dy) * 0.22,
+          s: from.s + (target.s - from.s) * 0.45
+        };
+
+        activeAnim = logo.animate(
+          [
+            { transform: toTransform(from), offset: 0 },
+            { transform: toTransform(mid), offset: 0.44 },
+            { transform: toTransform(target), offset: 1 }
+          ],
+          {
+            duration: 840,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            fill: "forwards"
+          }
+        );
+
+        activeAnim.onfinish = () => {
+          logo.style.transform = toTransform(target);
+          currentPose = target;
+          activeAnim = null;
+        };
+        currentPose = target;
       }
 
-      Reveal.on("ready", (ev) => positionLogo(ev.indexh, false));
-      Reveal.on("slidechanged", (ev) => positionLogo(ev.indexh, true));
-      Reveal.on("resize", () => positionLogo(Reveal.getIndices().h, false));
-      window.addEventListener("resize", () => positionLogo(Reveal.getIndices().h, false), { passive: true });
+      Reveal.on("ready", (ev) => applyPose(ev.indexh, false));
+      Reveal.on("slidechanged", (ev) => applyPose(ev.indexh, true));
+      Reveal.on("resize", () => applyPose(Reveal.getIndices().h, false));
+      window.addEventListener("resize", () => applyPose(Reveal.getIndices().h, false), { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => applyPose(Reveal.getIndices().h, false));
+      }
     })();
   </script>
 </body>
