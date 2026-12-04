@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" fill="none">
+  <rect width="960" height="560" rx="24" fill="#F4F8FE"/>
+  <!-- Top bar -->
+  <rect width="960" height="68" rx="24" fill="#FFFFFF"/>
+  <rect y="40" width="960" height="28" fill="#FFFFFF"/>
+  <line x1="0" y1="68" x2="960" y2="68" stroke="#DCE6F4" stroke-width="1.5"/>
+  <text x="36" y="41" fill="#092456" font-family="Inter,sans-serif" font-size="19" font-weight="800">Central do Aluno — Trilhas de Aprendizagem</text>
+  <rect x="748" y="18" width="176" height="32" rx="16" fill="#EAF8F0" stroke="#BCE7CE"/>
+  <text x="836" y="39" text-anchor="middle" fill="#08703F" font-family="Inter,sans-serif" font-size="12" font-weight="800">Progresso: 68% concluído</text>
+
+  <!-- Progress bar -->
+  <rect x="36" y="92" width="888" height="12" rx="6" fill="#DCE8F8"/>
+  <rect x="36" y="92" width="604" height="12" rx="6" fill="#0B72FF"/>
+
+  <!-- 6 Module Cards (3x2) -->
+  <!-- Card 1: PIX -->
+  <rect x="36" y="128" width="280" height="186" rx="20" fill="#FFFFFF" stroke="#D7E4F3" stroke-width="1.5"/>
+  <rect x="56" y="148" width="46" height="46" rx="14" fill="#E6F8EE"/>
+  <text x="79" y="177" text-anchor="middle" fill="#08A64A" font-family="Inter,sans-serif" font-size="14" font-weight="900">PIX</text>
+  <rect x="218" y="154" width="78" height="24" rx="12" fill="#E6F8EE"/>
+  <text x="257" y="170" text-anchor="middle" fill="#08703F" font-family="Inter,sans-serif" font-size="11" font-weight="800">3/3 feito</text>
+  <text x="56" y="222" fill="#092456" font-family="Inter,sans-serif" font-size="18" font-weight="800">PIX na Prática</text>
+  <text x="56" y="246" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">Chaves, conferência de destinatário</text>
+  <text x="56" y="264" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">e pedidos suspeitos.</text>
+  <rect x="56" y="282" width="240" height="10" rx="5" fill="#08A64A"/>
+
+  <!-- Card 2: Segurança -->
+  <rect x="340" y="128" width="280" height="186" rx="20" fill="#FFFFFF" stroke="#0B72FF" stroke-width="2"/>
+  <rect x="360" y="148" width="46" height="46" rx="14" fill="#E8F2FF"/>
+  <text x="383" y="177" text-anchor="middle" fill="#0B72FF" font-family="Inter,sans-serif" font-size="18" font-weight="900">🛡</text>
+  <rect x="510" y="154" width="90" height="24" rx="12" fill="#E8F2FF"/>
+  <text x="555" y="170" text-anchor="middle" fill="#0B72FF" font-family="Inter,sans-serif" font-size="11" font-weight="800">Em andamento</text>
+  <text x="360" y="222" fill="#092456" font-family="Inter,sans-serif" font-size="18" font-weight="800">Segurança Digital</text>
+  <text x="360" y="246" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">Falso filho, link falso do banco,</text>
+  <text x="360" y="264" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">códigos por SMS e ligações.</text>
+  <rect x="360" y="282" width="240" height="10" rx="5" fill="#E2ECF9"/>
+  <rect x="360" y="282" width="160" height="10" rx="5" fill="#0B72FF"/>
+
+  <!-- Card 3: WhatsApp -->
+  <rect x="644" y="128" width="280" height="186" rx="20" fill="#FFFFFF" stroke="#D7E4F3" stroke-width="1.5"/>
+  <rect x="664" y="148" width="46" height="46" rx="14" fill="#E6F8EE"/>
+  <text x="687" y="178" text-anchor="middle" fill="#1DAA61" font-family="Inter,sans-serif" font-size="18" font-weight="900">W</text>
+  <rect x="826" y="154" width="78" height="24" rx="12" fill="#E6F8EE"/>
+  <text x="865" y="170" text-anchor="middle" fill="#08703F" font-family="Inter,sans-serif" font-size="11" font-weight="800">4 capítulos</text>
+  <text x="664" y="222" fill="#092456" font-family="Inter,sans-serif" font-size="18" font-weight="800">WhatsApp Seguro</text>
+  <text x="664" y="246" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">Mensagens, chamadas, privacidade</text>
+  <text x="664" y="264" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">e verificação em duas etapas.</text>
+  <rect x="664" y="282" width="240" height="10" rx="5" fill="#E2ECF9"/>
+  <rect x="664" y="282" width="180" height="10" rx="5" fill="#08A64A"/>
+
+  <!-- Card 4: Ajustes -->
+  <rect x="36" y="338" width="280" height="186" rx="20" fill="#FFFFFF" stroke="#D7E4F3" stroke-width="1.5"/>
+  <rect x="56" y="358" width="46" height="46" rx="14" fill="#F1F5F9"/>
+  <text x="79" y="388" text-anchor="middle" fill="#334155" font-family="Inter,sans-serif" font-size="18">⚙</text>
+  <text x="56" y="432" fill="#092456" font-family="Inter,sans-serif" font-size="18" font-weight="800">Ajustes do Celular</text>
+  <text x="56" y="456" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">Wi-Fi, volume, tamanho da fonte</text>
+  <text x="56" y="474" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">e autonomia no aparelho.</text>
+  <rect x="56" y="492" width="240" height="10" rx="5" fill="#E2ECF9"/>
+  <rect x="56" y="492" width="140" height="10" rx="5" fill="#0B72FF"/>
+
+  <!-- Card 5: GOV.BR -->
+  <rect x="340" y="338" width="280" height="186" rx="20" fill="#FFFFFF" stroke="#D7E4F3" stroke-width="1.5"/>
+  <rect x="360" y="358" width="46" height="46" rx="14" fill="#E8F2FF"/>
+  <text x="383" y="387" text-anchor="middle" fill="#0B72FF" font-family="Inter,sans-serif" font-size="13" font-weight="900">gov</text>
+  <text x="360" y="432" fill="#092456" font-family="Inter,sans-serif" font-size="18" font-weight="800">Serviços GOV.BR</text>
+  <text x="360" y="456" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">Entrada segura, níveis de conta,</text>
+  <text x="360" y="474" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">serviços públicos e saída.</text>
+  <rect x="360" y="492" width="240" height="10" rx="5" fill="#E2ECF9"/>
+  <rect x="360" y="492" width="120" height="10" rx="5" fill="#0B72FF"/>
+
+  <!-- Card 6: Apps Seguros -->
+  <rect x="644" y="338" width="280" height="186" rx="20" fill="#FFFFFF" stroke="#D7E4F3" stroke-width="1.5"/>
+  <rect x="664" y="358" width="46" height="46" rx="14" fill="#E6F8EE"/>
+  <text x="687" y="388" text-anchor="middle" fill="#08A64A" font-family="Inter,sans-serif" font-size="17" font-weight="900">▶</text>
+  <text x="664" y="432" fill="#092456" font-family="Inter,sans-serif" font-size="18" font-weight="800">Apps Seguros</text>
+  <text x="664" y="456" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">Play Protect, permissões, loja</text>
+  <text x="664" y="474" fill="#5A6C86" font-family="Inter,sans-serif" font-size="13">oficial e apps falsos.</text>
+  <rect x="664" y="492" width="240" height="10" rx="5" fill="#E2ECF9"/>
+  <rect x="664" y="492" width="90" height="10" rx="5" fill="#08A64A"/>
+</svg>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educa+ Digital — Pitch</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;600;700;800&family=Nunito:wght@700;800;900&display=swap"
+  />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
+  <script>
+    window.tailwind = { config: { corePlugins: { preflight: false } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles/pitch.css" />
+</head>
+<body>
+  <div class="fixed-topbar" aria-hidden="true"></div>
+  <div id="dynamicBg" aria-hidden="true"></div>
+  <main class="reveal">
+    <div class="slides">
+      <!-- SLIDE 1 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h1>O golpe começa no celular.<br /><span class="accent-blue">O aprendizado também.</span></h1>
+          <div class="news-stack" id="manchetesStack"></div>
+          <p class="meta-note">Manchetes reais com nome e veículo • links e referências completas no quadro final (Slide 12).</p>
+        </div>
+
+        <footer class="slide-footer">
+          <span>01 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 1 — Mariana] O golpe começa no celular. O aprendizado também. Apresente as manchetes reais e introduza Dona Maria (68) e Seu Joaquim (71).
+        </aside>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2>Para quem é o Educa+?</h2>
+          <p class="slide-lead" style="font-size:34px !important; font-weight:800; color:#092456;">
+            Para quem quer usar o celular com mais autonomia.
+          </p>
+          <span class="focus-pill">FOCO: PESSOAS IDOSAS</span>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Confiança</h3>
+              <p>Tomar decisões sem medo de errar ou perder dinheiro.</p>
+            </article>
+            <article class="card">
+              <h3>Acessibilidade</h3>
+              <p>Aprender no próprio ritmo, com letra alta e voz guiada.</p>
+            </article>
+            <article class="card">
+              <h3>Segurança</h3>
+              <p>Reconhecer sinais de golpe antes de agir sob pressão.</p>
+            </article>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>02 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 2 — Mariana] Público-alvo: pessoas idosas com dificuldades no uso do celular e na identificação de golpes digitais.
+        </aside>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2 id="persona0Titulo">Uma mensagem urgente pode esconder um golpe.</h2>
+          <div class="persona-layout" id="persona0Wrap"></div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>03 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 3 — Mariana] História da Dona Maria (68 anos): golpe do falso filho pedindo Pix urgente no WhatsApp (42% dos golpes com Pix em 60+, Silverguard 2023).
+        </aside>
+      </section>
+
+      <!-- SLIDE 4 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2 id="persona1Titulo">Nem toda videochamada é verdadeira.</h2>
+          <div class="persona-layout" id="persona1Wrap"></div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>04 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 4 — Kelven Otávio] História do Seu Joaquim (71 anos): falsa videochamada bancária com avatar de IA (19% dos golpes com Pix por telefone, Silverguard 2023).
+        </aside>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2>O problema é real — e validar com idosos guia o produto.</h2>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="kpi-num kpi-num--sm">80%</span>
+              <h3 style="margin-top:6px;">Só pelo celular</h3>
+              <p>Usuários de internet 60+ no Brasil (TIC Domicílios 2024).</p>
+            </article>
+            <article class="card">
+              <span class="kpi-num kpi-num--sm">4 em 10</span>
+              <h3 style="margin-top:6px;">Vítimas de golpe</h3>
+              <p>Entrevistados 60+ (Serasa, Silverguard e Opinion Box, 2025).</p>
+            </article>
+            <article class="card card--blue">
+              <span class="kpi-num kpi-num--sm">71,7%</span>
+              <h3 style="margin-top:6px;">Via mensagens</h3>
+              <p>Relatos de golpes com Pix 60+ (Silverguard / SOS Golpe, 2024).</p>
+            </article>
+          </div>
+
+          <div class="grid-2" id="depoimentosGrid"></div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>05 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 5 — Kelven Otávio] Dados reais de pesquisas distintas + falas reais coletadas nos testes com 3 a 5 idosos antes da banca.
+        </aside>
+      </section>
+
+      <!-- SLIDE 6 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <div class="split--screen">
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <h1>Um celular<br />de treino.</h1>
+              <p style="font-size:32px; font-weight:900; color:#088A4B; line-height:1.2;">
+                Onde errar não custa dinheiro.
+              </p>
+              <ul class="clean-list">
+                <li><span class="accent-blue">•</span><span>Entrar como visitante, sem risco real</span></li>
+                <li><span class="accent-blue">•</span><span>Prática guiada + Modo Livre com IA</span></li>
+                <li><span class="accent-blue">•</span><span>LIA: tutora digital por chat, voz e vídeo</span></li>
+              </ul>
+            </div>
+
+            <figure class="media-frame">
+              <img id="tela0Img" src="telas/imagens/01-tela-inicial-preteste.svg" alt="Tela real do Educa+ Digital" />
+              <figcaption class="img-caption" id="tela0Legenda">
+                Captura do protótipo Educa+ Digital • tela de trilhas e entrada como visitante
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>06 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 6 — Felipe Euclides] Mostre a tela real do aplicativo e destaque a entrada como visitante.
+        </aside>
+      </section>
+
+      <!-- SLIDE 7 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2>Na prática: aprender, testar, reconhecer.</h2>
+
+          <div class="split--demo">
+            <figure class="media-frame">
+              <img id="tela1Img" src="telas/imagens/03-modo-livre-lia.svg" alt="Tela do Modo Livre e Acessibilidade" />
+              <figcaption class="img-caption" id="tela1Legenda">
+                Captura do protótipo • Modo Livre com simulação de golpe, LIA AI e acessibilidade
+              </figcaption>
+            </figure>
+
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <article class="demo-card-row">
+                <span class="step-badge">01</span>
+                <div>
+                  <h3>Acessibilidade e trilhas (20s)</h3>
+                  <p>Letra maior, contraste, leitura em voz alta e Pix guiado sem dinheiro real.</p>
+                </div>
+              </article>
+              <article class="demo-card-row">
+                <span class="step-badge">02</span>
+                <div>
+                  <h3>Modo Livre com golpe simulado (25s)</h3>
+                  <p>Identificar e reagir a uma situação suspeita no WhatsApp simulado.</p>
+                </div>
+              </article>
+              <article class="demo-card-row">
+                <span class="step-badge">03</span>
+                <div>
+                  <h3>LIA AI + Vídeo reserva (15s)</h3>
+                  <p>Orientação educativa ao vivo (com vídeo gravado do Modo Livre de plano B).</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>07 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 7 — Felipe Euclides] Demonstração de 1 minuto. Deixar o MVP aberto e o vídeo gravado do Modo Livre pronto como plano B.
+        </aside>
+      </section>
+
+      <!-- SLIDE 8 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2>Uma arquitetura pensada para crescer.</h2>
+
+          <div class="arch-row">
+            <article class="card">
+              <h3>Web · Android · iOS</h3>
+              <p>Experiência compartilhada e responsiva.</p>
+            </article>
+            <div class="arch-arrow">→</div>
+            <article class="card">
+              <h3>Interface</h3>
+              <p>HTML · CSS · JavaScript (Figma, VS Code, GitHub).</p>
+            </article>
+            <div class="arch-arrow">→</div>
+            <article class="card card--blue">
+              <h3>Cloudflare Workers</h3>
+              <p>APIs, segurança e processamento em borda.</p>
+            </article>
+          </div>
+
+          <div class="arch-bottom">
+            <article class="card">
+              <h3>D1 · SQLite · Python</h3>
+              <p>Progresso salvo com segurança e suporte a serviços locais.</p>
+            </article>
+            <article class="card card--green">
+              <h3>Workers AI · Neural · Voz</h3>
+              <p>Simulações educativas e síntese de voz sem expor chaves no navegador.</p>
+            </article>
+          </div>
+
+          <p class="meta-note">Organização e documentação contínua no Notion e GitHub.</p>
+        </div>
+
+        <footer class="slide-footer">
+          <span>08 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 8 — Matheus Martins] Apresente a stack e a arquitetura compartilhada entre Web, Android e iOS.
+        </aside>
+      </section>
+
+      <!-- SLIDE 9 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2>Testar mudou nossas prioridades.</h2>
+
+          <div class="grid-3">
+            <article class="card">
+              <span class="step-badge">01</span>
+              <h3 style="margin-top:10px;">Achávamos</h3>
+              <p>Disponibilizar atividades seria suficiente para ensinar.</p>
+            </article>
+            <article class="card">
+              <span class="step-badge">02</span>
+              <h3 style="margin-top:10px;">Descobrimos</h3>
+              <p>Dificuldade inicial no Modo Livre e atrito na etapa de cadastro.</p>
+            </article>
+            <article class="card card--green">
+              <span class="step-badge">03</span>
+              <h3 style="margin-top:10px;">Priorizamos</h3>
+              <p>Contextualizar a simulação e simplificar a entrada como visitante.</p>
+            </article>
+          </div>
+
+          <p class="meta-note">Aprendemos a trabalhar em equipe, documentar, testar e desenvolver com foco real em acessibilidade.</p>
+        </div>
+
+        <footer class="slide-footer">
+          <span>09 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 9 — Matheus Martins] Destaque como os testes mudaram as prioridades técnicas e de experiência do grupo.
+        </aside>
+      </section>
+
+      <!-- SLIDE 10 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <h2>Como chegar a quem mais precisa?</h2>
+
+          <div class="grid-3">
+            <article class="card">
+              <h3>Validar</h3>
+              <p>Ampliar o piloto presencial com pessoas idosas.</p>
+            </article>
+            <article class="card">
+              <h3>Distribuir</h3>
+              <p>Levar a familiares, CRAS e centros de convivência.</p>
+            </article>
+            <article class="card">
+              <h3>Sustentar</h3>
+              <p>Medir custo por treino, evoluir a IA e buscar parcerias.</p>
+            </article>
+          </div>
+
+          <article class="card card--blue" style="padding:18px 26px;">
+            <p style="margin:0; font-size:24px; font-weight:800; color:#092456; text-align:center;">
+              Acesso mais simples • transparência de dados • novas simulações
+            </p>
+          </article>
+        </div>
+
+        <footer class="slide-footer">
+          <span>10 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 10 — Enzo] Validar, distribuir e sustentar com novas simulações e parcerias.
+        </aside>
+      </section>
+
+      <!-- SLIDE 11 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body">
+          <div class="closing-grid">
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <article class="card" style="padding:22px 26px;">
+                <p style="font-size:28px; font-weight:800; color:#092456; margin:0;">
+                  Uma mensagem afirma que seu CPF foi bloqueado e pede para você clicar em um link.
+                </p>
+              </article>
+
+              <p style="font-size:34px; font-weight:900; color:#088A4B;">O que você faria?</p>
+
+              <h1>Antes de cair em um golpe,<br /><span class="accent-blue">aprenda a reconhecê-lo.</span></h1>
+
+              <p class="meta-note" style="font-size:20px !important;">Vamos levar esse treino a quem mais precisa. Obrigado!</p>
+            </div>
+
+            <figure class="qr-card" style="margin:0;">
+              <div class="qr-box" id="qrSlot">
+                QR Code do App<br />(testar em Android e iPhone)
+              </div>
+              <figcaption class="img-caption" id="qrUrlLabel">
+                Acesse o protótipo e entre como visitante • validar leitura em Android e iOS
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>11 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 11 — Enzo] Encerrar com: "Antes de cair em um golpe, aprenda a reconhecê-lo." Testar o QR Code em Android e iPhone antes da banca.
+        </aside>
+      </section>
+
+      <!-- SLIDE 12 -->
+      <section>
+        <header class="slide-header">
+          <img class="header-logo" src="assets/logo/logo-educa-digital.svg" alt="Logo Educa+ Digital" />
+        </header>
+
+        <div class="slide-body" style="justify-content:flex-start; padding-top:4px;">
+          <h2 style="font-size:38px;">Quadro de referências das fontes usadas</h2>
+
+          <table class="ref-table" aria-label="Quadro de referências de fontes">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Órgão / Veículo</th>
+                <th>Informação utilizada na apresentação</th>
+                <th>Fonte</th>
+              </tr>
+            </thead>
+            <tbody id="refTableBody"></tbody>
+          </table>
+        </div>
+
+        <footer class="slide-footer">
+          <span>12 / 12</span>
+        </footer>
+        <aside class="notes">
+          [Slide 12 — Apoio para perguntas da banca] Quadro consolidado com todas as fontes de pesquisa, veículos jornalísticos e padrões técnicos citados.
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <script src="config/apresentacao-config.js"></script>
+  <script src="personas/personas-dados.js"></script>
+  <script src="telas/telas-dados.js"></script>
+  <script src="fontes/fontes-dados.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/zoom/zoom.js"></script>
+
+  <script>
+    (function hydratePitch() {
+      const cfg = window.EDUCA_PITCH_CONFIG || {};
+
+      const manchetesEl = document.getElementById("manchetesStack");
+      if (manchetesEl && Array.isArray(cfg.manchetes)) {
+        manchetesEl.innerHTML = cfg.manchetes
+          .slice(0, 3)
+          .map(
+            (m) => `
+            <article class="news-row">
+              <div class="news-outlet">${m.veiculo} · ${m.secao}</div>
+              <h3>${m.titulo}</h3>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      const depEl = document.getElementById("depoimentosGrid");
+      if (depEl && Array.isArray(cfg.depoimentosReais)) {
+        depEl.innerHTML = cfg.depoimentosReais
+          .slice(0, 2)
+          .map(
+            (d) => `
+            <article class="quote-card">
+              <p class="quote-text">“${d.fala}”</p>
+              <div class="quote-meta">${d.autor}</div>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      if (Array.isArray(window.EDUCA_PERSONAS)) {
+        window.EDUCA_PERSONAS.slice(0, 2).forEach((p, idx) => {
+          const titulo = document.getElementById(`persona${idx}Titulo`);
+          const wrap = document.getElementById(`persona${idx}Wrap`);
+          if (titulo && p.tituloSlide) titulo.textContent = p.tituloSlide;
+          if (wrap) {
+            wrap.innerHTML = `
+              <figure class="persona-photo-frame">
+                <img src="${p.fotoReal}" alt="${p.fotoAlt || p.nome}" style="object-position:${p.fotoPosicao || "center center"};" />
+                <figcaption class="img-caption">${p.fotoCredito || "Imagem ilustrativa de persona."}</figcaption>
+              </figure>
+              <div class="persona-info">
+                <article class="card" style="padding:20px 24px;">
+                  <h3 style="font-size:30px;">${p.nome}, ${p.idade}</h3>
+                  <p style="font-size:21px; color:#5A6D8A; margin-top:4px;">${p.perfil}</p>
+                  <p style="font-size:24px; font-weight:700; color:#092456; margin-top:12px;">${p.cenarioGolpe}</p>
+                </article>
+                <div class="persona-stat-box">
+                  <span class="persona-stat-val">${p.statValor || ""}</span>
+                  <div>
+                    <p class="persona-stat-text">${p.statTexto || ""}</p>
+                    <span class="persona-stat-src">${p.statFonte || ""}</span>
+                  </div>
+                </div>
+                <article class="card card--green" style="padding:16px 22px;">
+                  <p style="margin:0; font-size:21px; font-weight:700; color:#066D3B;"><strong>Objetivo:</strong> ${p.objetivo}</p>
+                </article>
+              </div>
+            `;
+          }
+        });
+      }
+
+      if (Array.isArray(window.EDUCA_TELAS)) {
+        window.EDUCA_TELAS.forEach((tela, idx) => {
+          const img = document.getElementById(`tela${idx}Img`);
+          const legenda = document.getElementById(`tela${idx}Legenda`);
+          if (img && tela.imagem) {
+            img.src = tela.imagem;
+            img.alt = tela.titulo || "Tela do Educa+ Digital";
+          }
+          if (legenda && tela.legenda) {
+            legenda.textContent = tela.legenda;
+          }
+        });
+      }
+
+      if (cfg.projeto) {
+        const qrSlot = document.getElementById("qrSlot");
+        const qrCard = qrSlot?.closest(".qr-card");
+        const closingGrid = qrCard?.closest(".closing-grid");
+        const qrUrlLabel = document.getElementById("qrUrlLabel");
+        if (qrSlot && cfg.projeto.qrImagem) {
+          qrSlot.innerHTML = `<img src="${cfg.projeto.qrImagem}" alt="QR Code Educa+ Digital" />`;
+          if (qrUrlLabel && cfg.projeto.urlApp) {
+            qrUrlLabel.textContent = `QR Code para ${cfg.projeto.urlApp} • testado em Android e iPhone`;
+          }
+        } else if (qrCard) {
+          qrCard.style.display = "none";
+          if (closingGrid) closingGrid.style.gridTemplateColumns = "1fr";
+        }
+      }
+
+      const refBody = document.getElementById("refTableBody");
+      if (refBody && window.EDUCA_FONTES?.referencias) {
+        refBody.innerHTML = window.EDUCA_FONTES.referencias
+          .map(
+            (r) => `
+            <tr>
+              <td><span class="ref-cat">${r.categoria}</span></td>
+              <td class="ref-org">${r.orgao}</td>
+              <td>${r.titulo}</td>
+              <td>${r.url || "—"}</td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+    })();
+
+    Reveal.initialize({
+      width: 1600,
+      height: 900,
+      margin: 0.015,
+      minScale: 0.2,
+      maxScale: 2.0,
+      center: false,
+      hash: true,
+      keyboard: true,
+      slideNumber: false,
+      progress: true,
+      autoSlide: 0,
+      transition: "slide",
+      transitionSpeed: "fast",
+      viewDistance: 2,
+      backgroundTransition: "none",
+      plugins: [RevealNotes, RevealZoom]
+    });
+  </script>
+  <script src="scripts/grainient.js"></script>
+  <script>
+    (function bindGrainientBackground() {
+      const bg = document.getElementById("dynamicBg");
+      if (!bg || typeof window.createGrainient !== "function") return;
+
+      const grainient = window.createGrainient(bg, {
+        colors: ["#ffffff", "#eef6ff", "#bfdbfe", "#60a5fa", "#6ee7b7"],
+        angle: 55,
+        flow: 0.8,
+        silk: 0.35,
+        grainAmount: 0.08
+      });
+
+      Reveal.on("ready", (ev) => grainient.setSlide(ev.indexh));
+      Reveal.on("slidechanged", (ev) => grainient.setSlide(ev.indexh));
+    })();
+  </script>
+</body>
+</html>
