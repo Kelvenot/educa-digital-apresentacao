@@ -18,7 +18,7 @@
     window.tailwind = { config: { corePlugins: { preflight: false } } };
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles/pitch.css?v=5" />
+  <link rel="stylesheet" href="styles/pitch.css?v=6" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -570,9 +570,10 @@
         const closingGrid = qrCard?.closest(".closing-grid");
         const qrUrlLabel = document.getElementById("qrUrlLabel");
         if (qrSlot && cfg.projeto.qrImagem) {
+          qrSlot.classList.add("qr-box--ready");
           qrSlot.innerHTML = `<img src="${cfg.projeto.qrImagem}" alt="QR Code Educa+ Digital" />`;
-          if (qrUrlLabel && cfg.projeto.urlApp) {
-            qrUrlLabel.textContent = `QR Code para ${cfg.projeto.urlApp} • testado em Android e iPhone`;
+          if (qrUrlLabel) {
+            qrUrlLabel.textContent = "Aponte a câmera para testar o Educa+ Digital";
           }
         } else if (qrCard) {
           qrCard.style.display = "none";

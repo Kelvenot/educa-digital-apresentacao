@@ -16,7 +16,7 @@ window.EDUCA_PITCH_CONFIG = {
     logo: "assets/logo/logo-educa-digital.png",
     icone: "assets/logo/icone-educa-512.png",
     urlApp: "https://educa-digital.pages.dev",
-    qrImagem: "" // Opcional: salve o QR Code em apresentacao/assets/qr-app.png e informe o caminho aqui
+    qrImagem: "assets/qr-app.png"
   },
 
   // Ordem oficial dos 12 slides (1 persona por página)
