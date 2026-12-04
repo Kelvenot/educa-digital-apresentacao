@@ -354,23 +354,13 @@ main.reveal.reveal-viewport,
 .news-row {
   position: relative;
   overflow: hidden;
-  background: var(--card-bg);
+  background: rgba(255, 255, 255, 0.96);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  border: var(--card-border);
-  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
   border-radius: 20px;
-  padding: 20px 26px 20px 30px;
-}
-
-.news-row::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 5px;
-  background: var(--blue);
+  padding: 20px 28px;
 }
 
 .news-outlet {
@@ -396,8 +386,8 @@ main.reveal.reveal-viewport,
 }
 
 .reveal .news-logo--cnn {
-  height: 26px;
-  max-height: 26px !important;
+  height: 28px;
+  max-height: 28px !important;
 }
 
 .news-row h3 {
