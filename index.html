@@ -1004,8 +1004,110 @@
         });
       }
 
-      if (prevBtn) prevBtn.addEventListener("click", () => Reveal.prev());
-      if (nextBtn) nextBtn.addEventListener("click", () => Reveal.next());
+      function animateToSlide(targetIdx) {
+        if (!revealEl || isPrintPdf || revealEl.classList.contains("overview")) {
+          Reveal.slide(targetIdx);
+          return;
+        }
+        const total = slideSections.length;
+        const currentIdx = Reveal.getIndices?.().h ?? 0;
+        if (targetIdx < 0 || targetIdx >= total || targetIdx === currentIdx) return;
+
+        const fromSlide = slideSections[currentIdx];
+        const toSlide = slideSections[targetIdx];
+        if (!fromSlide || !toSlide || prefersReducedMotion()) {
+          Reveal.slide(targetIdx);
+          return;
+        }
+
+        syncSlideStride();
+        const dir = targetIdx > currentIdx ? 1 : -1;
+        const startOffset = dir > 0
+          ? "translate3d(var(--slide-stride, 100%), 0, 0)"
+          : "translate3d(calc(var(--slide-stride, 100%) * -1), 0, 0)";
+
+        clearAllOtherLeavingSlides(null);
+        clearLeavingState(fromSlide);
+        clearLeavingState(toSlide);
+
+        if (toSlide.hasAttribute("hidden")) {
+          toSlide.dataset.swipeUnhid = "1";
+          toSlide.removeAttribute("hidden");
+        }
+        if (currentResponsive) toSlide.scrollTop = 0;
+
+        revealEl.classList.add("is-swiping");
+        fromSlide.classList.add("is-swipe-active");
+        toSlide.classList.add("is-swipe-neighbor");
+        fromSlide.style.transform = "translate3d(0px, 0, 0)";
+        toSlide.style.transform = startOffset;
+
+        void toSlide.offsetWidth;
+
+        const durationMs = 420;
+        committingSwipe = true;
+        Reveal.slide(targetIdx);
+        committingSwipe = false;
+
+        fromSlide.classList.remove("is-swipe-active");
+        fromSlide.classList.add("is-leaving");
+        toSlide.classList.remove("is-swipe-neighbor");
+        delete toSlide.dataset.swipeUnhid;
+
+        fromSlide.style.setProperty("--swipe-duration", `${durationMs}ms`);
+        toSlide.style.setProperty("--swipe-duration", `${durationMs}ms`);
+        revealEl.classList.remove("is-swiping");
+        fromSlide.style.transform = "";
+        toSlide.style.transform = "";
+
+        scheduleSlideCleanup(fromSlide, durationMs + 90);
+        scheduleSlideCleanup(toSlide, durationMs + 90);
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", () => animateToSlide((Reveal.getIndices?.().h ?? 0) - 1));
+      if (nextBtn) nextBtn.addEventListener("click", () => animateToSlide((Reveal.getIndices?.().h ?? 0) + 1));
+
+      if (revealEl) {
+        revealEl.addEventListener(
+          "click",
+          (e) => {
+            if (isPrintPdf || revealEl.classList.contains("overview")) return;
+            const navBtn = e.target?.closest?.(".controls .navigate-left, .controls .navigate-right");
+            if (!navBtn) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const currentIdx = Reveal.getIndices?.().h ?? 0;
+            if (navBtn.classList.contains("navigate-right")) {
+              animateToSlide(currentIdx + 1);
+            } else {
+              animateToSlide(currentIdx - 1);
+            }
+          },
+          true
+        );
+      }
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (!revealEl || isPrintPdf || revealEl.classList.contains("overview")) return;
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          if (typeof Reveal.isOverlayOpen === "function" && Reveal.isOverlayOpen()) return;
+          const active = document.activeElement;
+          if (active && (active.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) return;
+          const currentIdx = Reveal.getIndices?.().h ?? 0;
+          if (e.key === "ArrowRight" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) {
+            e.preventDefault();
+            e.stopPropagation();
+            animateToSlide(currentIdx + 1);
+          } else if (e.key === "ArrowLeft" || e.key === "PageUp" || (e.key === " " && e.shiftKey)) {
+            e.preventDefault();
+            e.stopPropagation();
+            animateToSlide(currentIdx - 1);
+          }
+        },
+        true
+      );
 
       (function bindFluidSwipe() {
         if (!revealEl) return;
@@ -1394,8 +1496,9 @@
               const now = performance.now();
               if (now - lastWheelTrigger < 520) return;
               lastWheelTrigger = now;
-              if (e.deltaX > 0) Reveal.next();
-              else Reveal.prev();
+              const currentIdx = Reveal.getIndices?.().h ?? 0;
+              if (e.deltaX > 0) animateToSlide(currentIdx + 1);
+              else animateToSlide(currentIdx - 1);
             }
           },
           { passive: true }
