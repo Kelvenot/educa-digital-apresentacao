@@ -34,6 +34,11 @@
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-reading: "Atkinson Hyperlegible", "Inter", system-ui, sans-serif;
 
+  /* Transição contínua estilo swipe mobile */
+  --slide-stride: 100%;
+  --swipe-duration: 0.42s;
+  --swipe-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Reveal.js v5 */
   --r-background-color: #ffffff;
   --r-main-color: #092456;
@@ -127,21 +132,77 @@ main.reveal.reveal-viewport,
   justify-content: space-between;
   background: transparent !important;
   overflow: hidden;
+}
+
+.reveal:not(.overview) .slides > section {
   contain: layout style;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  will-change: transform, opacity;
-  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
 }
 
-/* Evita manter camadas de blur na GPU para slides fora de tela */
-.reveal .slides > section:not(.present) .card,
-.reveal .slides > section:not(.present) .news-row,
-.reveal .slides > section:not(.present) .persona-stat-box,
-.reveal .slides > section:not(.present) .demo-card-row,
-.reveal .slides > section:not(.present) .quote-card,
-.reveal .slides > section:not(.present) .qr-card,
-.reveal .slides > section:not(.present) .ref-table td {
+.reveal:not(.overview) .slides > section[hidden] {
+  display: none !important;
+}
+
+main.reveal:not(.overview) .slides > section.present,
+main.reveal:not(.overview) .slides > section.is-leaving,
+main.reveal:not(.overview) .slides > section.is-swipe-active,
+main.reveal:not(.overview) .slides > section.is-swipe-neighbor {
+  transition: transform var(--swipe-duration, 0.42s) var(--swipe-ease, cubic-bezier(0.22, 1, 0.36, 1)) !important;
+}
+
+main.reveal:not(.overview) .slides > section.past,
+main.reveal.slide:not(.overview) .slides > section.past {
+  transform: translate3d(calc(var(--slide-stride, 100%) * -1), 0, 0);
+  pointer-events: none;
+}
+
+main.reveal:not(.overview) .slides > section.present,
+main.reveal.slide:not(.overview) .slides > section.present {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+main.reveal:not(.overview) .slides > section.future,
+main.reveal.slide:not(.overview) .slides > section.future {
+  transform: translate3d(var(--slide-stride, 100%), 0, 0);
+  pointer-events: none;
+}
+
+main.reveal:not(.overview) .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) {
+  opacity: 0;
+  visibility: hidden;
+  transition: none !important;
+}
+
+main.reveal:not(.overview) .slides > section.is-leaving,
+main.reveal:not(.overview) .slides > section.is-swipe-active,
+main.reveal:not(.overview) .slides > section.is-swipe-neighbor {
+  opacity: 1;
+  visibility: visible;
+}
+
+main.reveal.is-swiping .slides > section {
+  transition: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+main.reveal.is-swiping {
+  cursor: grabbing;
+}
+
+/* Evita manter camadas de blur na GPU para slides realmente fora de cena */
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .card,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .news-row,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .persona-stat-box,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .demo-card-row,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .quote-card,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .qr-card,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .ref-table td {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -416,21 +477,6 @@ main.reveal.reveal-viewport,
   font-size: 26px;
   line-height: 1.24;
   color: var(--ink);
-}
-
-/* Selo de foco */
-.focus-pill {
-  display: inline-block;
-  align-self: flex-start;
-  padding: 7px 16px;
-  border-radius: 999px;
-  background: var(--glass-bg-green);
-  border: 1px solid rgba(7, 122, 66, 0.28);
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 900;
-  color: #044d2a;
-  letter-spacing: 0.04em;
 }
 
 /* KPIs com hierarquia de rótulo e fonte */
@@ -1154,6 +1200,11 @@ main.reveal.reveal-viewport,
   opacity: 0.88;
 }
 
+.reveal .controls button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
 .mobile-nav {
   display: none;
 }
@@ -1241,21 +1292,28 @@ html.is-responsive .reveal .slides > section:first-child {
   padding-top: calc(20px + env(safe-area-inset-top, 0px)) !important;
 }
 
-html.is-responsive .reveal .slides > section[hidden] {
-  display: none !important;
-}
-
 html.is-responsive .reveal .slides > section:not(.present) {
   overflow: hidden;
   pointer-events: none;
 }
 
-html.is-responsive .reveal .slides > section.past {
-  transform: translate3d(-105%, 0, 0);
+html.is-responsive .card,
+html.is-responsive .news-row,
+html.is-responsive .persona-stat-box,
+html.is-responsive .demo-card-row,
+html.is-responsive .quote-card,
+html.is-responsive .qr-card,
+html.is-responsive .ref-table td {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-html.is-responsive .reveal .slides > section.future {
-  transform: translate3d(105%, 0, 0);
+html.is-responsive .card:not(.card--blue):not(.card--green),
+html.is-responsive .demo-card-row,
+html.is-responsive .quote-card,
+html.is-responsive .qr-card,
+html.is-responsive .ref-table td {
+  background: rgba(255, 255, 255, 0.95);
 }
 
 html.is-responsive .slide-body {
@@ -1317,6 +1375,11 @@ html.is-responsive .mobile-nav-btn {
   gap: 6px;
   cursor: pointer;
   transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+html.is-responsive .mobile-nav-btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
 }
 
 html.is-responsive .mobile-nav-btn--primary {
@@ -1872,7 +1935,8 @@ html.is-responsive .reveal table.ref-table td:last-child {
 
 @media (prefers-reduced-motion: reduce) {
   .reveal .slides > section,
-  .fixed-logo--animated {
+  main.reveal:not(.overview) .slides > section,
+  .fixed-logo {
     transition: none !important;
   }
 
@@ -1890,6 +1954,10 @@ html.is-responsive .reveal table.ref-table td:last-child {
   .mobile-nav,
   html.is-responsive .mobile-nav {
     display: none !important;
+  }
+  main.reveal:not(.overview) .slides > section {
+    visibility: visible !important;
+    opacity: 1 !important;
   }
   .card,
   .news-row,

@@ -167,25 +167,39 @@
     let currentShift = 0.0;
     let targetShift = 0.0;
     let lastIndex = 0;
+    let dragging = false;
     let rafId = 0;
     let destroyed = false;
+    let resizeObserver = null;
     const reducedMotion =
       global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    function angleForIndex(idx) {
+      return opts.angle + Math.sin(idx * 0.72) * 34;
+    }
+
+    function shiftForIndex(idx) {
+      return idx * 0.42;
+    }
+
     function applyFallbackSlide(indexh) {
       const idx = Number.isFinite(indexh) ? indexh : 0;
-      const angle = opts.angle + ((idx % 6) - 2.5) * 14;
-      const px = 22 + ((idx * 17) % 56);
-      const py = 28 + ((idx * 13) % 44);
-      container.style.setProperty("--g-angle", `${angle}deg`);
-      container.style.setProperty("--g-pos-x", `${px}%`);
-      container.style.setProperty("--g-pos-y", `${py}%`);
+      const angle = angleForIndex(idx);
+      const px = 50 + Math.sin(idx * 0.65) * 28;
+      const py = 50 + Math.cos(idx * 0.55) * 22;
+      container.style.setProperty("--g-angle", `${angle.toFixed(2)}deg`);
+      container.style.setProperty("--g-pos-x", `${px.toFixed(2)}%`);
+      container.style.setProperty("--g-pos-y", `${py.toFixed(2)}%`);
     }
 
     function activateCssFallback() {
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = 0;
+      }
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+        resizeObserver = null;
       }
       destroyed = true;
       container.innerHTML = "";
@@ -197,12 +211,28 @@
       setSlide: function (indexh) {
         const idx = Number.isFinite(indexh) ? indexh : 0;
         lastIndex = idx;
+        dragging = false;
         if (destroyed) {
           applyFallbackSlide(idx);
           return;
         }
-        targetAngle = opts.angle + ((idx % 6) - 2.5) * 14;
-        targetShift = idx * 0.42;
+        targetAngle = angleForIndex(idx);
+        targetShift = shiftForIndex(idx);
+        if (reducedMotion && typeof controller._renderNow === "function") {
+          currentAngle = targetAngle;
+          currentShift = targetShift;
+          controller._renderNow();
+        }
+      },
+      setProgress: function (floatIndex) {
+        const p = Number.isFinite(floatIndex) ? floatIndex : lastIndex;
+        if (destroyed) {
+          applyFallbackSlide(p);
+          return;
+        }
+        dragging = true;
+        targetAngle = angleForIndex(p);
+        targetShift = shiftForIndex(p);
         if (reducedMotion && typeof controller._renderNow === "function") {
           currentAngle = targetAngle;
           currentShift = targetShift;
@@ -304,10 +334,12 @@
     const maxDim = Math.min(2048, viewportDims && viewportDims[0] ? viewportDims[0] : 2048);
 
     function resize() {
-      // Render silky gradient at full native resolution (up to 1.5x HiDPI, capped for mobile GPUs)
-      const scale = Math.min(global.devicePixelRatio || 1, 1.5);
+      if (destroyed) return;
       const cw = container.clientWidth || global.innerWidth || 1;
       const ch = container.clientHeight || global.innerHeight || 1;
+      const isCompact = cw <= 1024 || ch > cw;
+      const maxDpr = opts.grainAmount === 0 && isCompact ? 1.0 : 1.5;
+      const scale = Math.min(global.devicePixelRatio || 1, maxDpr);
       const w = Math.min(maxDim, Math.max(1, Math.floor(cw * scale)));
       const h = Math.min(maxDim, Math.max(1, Math.floor(ch * scale)));
       if (canvas.width !== w || canvas.height !== h) {
@@ -320,11 +352,11 @@
 
     function render(now) {
       if (destroyed) return;
-      resize();
       const dt = Math.min((now - lastTime) * 0.001, 0.05);
       lastTime = now;
       const elapsed = reducedMotion ? 0.0 : (now - startTime) * 0.001;
-      const smooth = 1.0 - Math.exp(-dt * 5.5);
+      const damp = dragging ? 14.0 : 5.5;
+      const smooth = 1.0 - Math.exp(-dt * damp);
       currentAngle += (targetAngle - currentAngle) * smooth;
       currentShift += (targetShift - currentShift) * smooth;
 
@@ -361,10 +393,15 @@
     if (global.visualViewport) {
       global.visualViewport.addEventListener("resize", onViewportChange, { passive: true });
     }
+    if (typeof global.ResizeObserver === "function") {
+      resizeObserver = new global.ResizeObserver(onViewportChange);
+      resizeObserver.observe(container);
+    }
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden && !reducedMotion && !destroyed) start();
     });
 
+    resize();
     start();
 
     return controller;
