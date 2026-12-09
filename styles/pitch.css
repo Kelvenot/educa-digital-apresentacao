@@ -138,12 +138,13 @@ main.reveal.reveal-viewport,
   contain: layout style;
 }
 
-.reveal:not(.overview) .slides > section[hidden] {
+.reveal:not(.overview) .slides > section[hidden]:not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor):not(.is-transitioning) {
   display: none !important;
 }
 
 main.reveal:not(.overview) .slides > section.present,
 main.reveal:not(.overview) .slides > section.is-leaving,
+main.reveal:not(.overview) .slides > section.is-transitioning,
 main.reveal:not(.overview) .slides > section.is-swipe-active,
 main.reveal:not(.overview) .slides > section.is-swipe-neighbor {
   transition: transform var(--swipe-duration, 0.42s) var(--swipe-ease, cubic-bezier(0.22, 1, 0.36, 1)) !important;
@@ -151,7 +152,8 @@ main.reveal:not(.overview) .slides > section.is-swipe-neighbor {
 
 main.reveal.is-swiping .slides > section.is-swipe-active,
 main.reveal.is-swiping .slides > section.is-swipe-neighbor,
-main.reveal:not(.overview) .slides > section.is-leaving {
+main.reveal:not(.overview) .slides > section.is-leaving,
+main.reveal:not(.overview) .slides > section.is-transitioning {
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -177,13 +179,14 @@ main.reveal.slide:not(.overview) .slides > section.future {
   pointer-events: none;
 }
 
-main.reveal:not(.overview) .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) {
+main.reveal:not(.overview) .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) {
   opacity: 0;
   visibility: hidden;
   transition: none !important;
 }
 
 main.reveal:not(.overview) .slides > section.is-leaving,
+main.reveal:not(.overview) .slides > section.is-transitioning,
 main.reveal:not(.overview) .slides > section.is-swipe-active,
 main.reveal:not(.overview) .slides > section.is-swipe-neighbor {
   opacity: 1;
@@ -200,14 +203,35 @@ main.reveal.is-swiping {
   cursor: grabbing;
 }
 
-/* Evita manter camadas de blur na GPU para slides realmente fora de cena */
-html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .card,
-html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .news-row,
-html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .persona-stat-box,
-html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .demo-card-row,
-html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .quote-card,
-html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .qr-card,
-html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-swipe-active):not(.is-swipe-neighbor) .ref-table td {
+/* Evita manter camadas de blur na GPU para slides fora de cena ou em movimento */
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .card,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .news-row,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .persona-stat-box,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .demo-card-row,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .quote-card,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .qr-card,
+html:not(.is-responsive) .reveal .slides > section:not(.present):not(.is-leaving):not(.is-transitioning):not(.is-swipe-active):not(.is-swipe-neighbor) .ref-table td,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .card,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .news-row,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .persona-stat-box,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .demo-card-row,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .quote-card,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .qr-card,
+html:not(.is-responsive) main.reveal.is-swiping .slides > section .ref-table td,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .card,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .news-row,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .persona-stat-box,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .demo-card-row,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .quote-card,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .qr-card,
+html:not(.is-responsive) .reveal .slides > section.is-leaving .ref-table td,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .card,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .news-row,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .persona-stat-box,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .demo-card-row,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .quote-card,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .qr-card,
+html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table td {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }

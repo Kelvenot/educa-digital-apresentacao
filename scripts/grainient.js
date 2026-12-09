@@ -70,7 +70,7 @@
       float v = 0.0;
       float amp = 0.52;
       mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
-      for (int i = 0; i < 3; i++) {
+      for (int i = 0; i < 2; i++) {
         v += amp * noise2d(p);
         p = rot * p * 1.92;
         amp *= 0.5;
@@ -168,6 +168,7 @@
     let targetShift = 0.0;
     let lastIndex = 0;
     let dragging = false;
+    let paused = false;
     let rafId = 0;
     let destroyed = false;
     let resizeObserver = null;
@@ -237,6 +238,20 @@
           currentAngle = targetAngle;
           currentShift = targetShift;
           controller._renderNow();
+        }
+      },
+      setPaused: function (flag) {
+        const next = Boolean(flag);
+        if (next === paused) return;
+        paused = next;
+        if (paused) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        } else if (!reducedMotion && !document.hidden && !destroyed) {
+          lastTime = performance.now();
+          if (!rafId) rafId = requestAnimationFrame(render);
         }
       }
     };
@@ -337,9 +352,7 @@
       if (destroyed) return;
       const cw = container.clientWidth || global.innerWidth || 1;
       const ch = container.clientHeight || global.innerHeight || 1;
-      const isCompact = cw <= 1024 || ch > cw;
-      const maxDpr = opts.grainAmount === 0 && isCompact ? 1.0 : 1.5;
-      const scale = Math.min(global.devicePixelRatio || 1, maxDpr);
+      const scale = opts.grainAmount === 0 ? 0.35 : Math.min(global.devicePixelRatio || 1, 1.5);
       const w = Math.min(maxDim, Math.max(1, Math.floor(cw * scale)));
       const h = Math.min(maxDim, Math.max(1, Math.floor(ch * scale)));
       if (canvas.width !== w || canvas.height !== h) {
@@ -352,6 +365,7 @@
 
     function render(now) {
       if (destroyed) return;
+      rafId = 0;
       const dt = Math.min((now - lastTime) * 0.001, 0.05);
       lastTime = now;
       const elapsed = reducedMotion ? 0.0 : (now - startTime) * 0.001;
@@ -365,7 +379,7 @@
       gl.uniform1f(loc.shift, currentShift);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      if (!reducedMotion && !document.hidden && !destroyed) {
+      if (!paused && !reducedMotion && !document.hidden && !destroyed) {
         rafId = requestAnimationFrame(render);
       }
     }

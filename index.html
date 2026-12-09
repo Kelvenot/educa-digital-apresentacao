@@ -15,7 +15,7 @@
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/white.css" />
-  <link rel="stylesheet" href="styles/pitch.css?v=19" />
+  <link rel="stylesheet" href="styles/pitch.css?v=20" />
 </head>
 <body>
   <div class="fixed-topbar" aria-hidden="true"></div>
@@ -605,7 +605,7 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/zoom/zoom.js"></script>
-  <script src="scripts/grainient.js?v=4"></script>
+  <script src="scripts/grainient.js?v=5"></script>
 
   <script>
     (function hydratePitch() {
@@ -861,7 +861,7 @@
           slide.removeEventListener("transitionend", state.onEnd);
           leavingCleanupMap.delete(slide);
         }
-        slide.classList.remove("is-leaving", "is-swipe-active", "is-swipe-neighbor");
+        slide.classList.remove("is-leaving", "is-transitioning", "is-swipe-active", "is-swipe-neighbor");
         slide.style.removeProperty("--swipe-duration");
         slide.style.transform = "";
         if (slide.dataset.swipeUnhid === "1") {
@@ -869,6 +869,9 @@
             slide.setAttribute("hidden", "");
           }
           delete slide.dataset.swipeUnhid;
+        }
+        if (leavingCleanupMap.size === 0) {
+          grainientCtrl?.setPaused?.(false);
         }
       }
 
@@ -878,6 +881,7 @@
           if (
             leavingCleanupMap.has(sec) ||
             sec.classList.contains("is-leaving") ||
+            sec.classList.contains("is-transitioning") ||
             sec.classList.contains("is-swipe-active") ||
             sec.classList.contains("is-swipe-neighbor")
           ) {
@@ -900,13 +904,16 @@
             slide.removeEventListener("transitionend", cur.onEnd);
             leavingCleanupMap.delete(slide);
           }
-          slide.classList.remove("is-leaving", "is-swipe-active", "is-swipe-neighbor");
+          slide.classList.remove("is-leaving", "is-transitioning", "is-swipe-active", "is-swipe-neighbor");
           slide.style.removeProperty("--swipe-duration");
           if (slide.dataset.swipeUnhid === "1") {
             if (!slide.classList.contains("present")) {
               slide.setAttribute("hidden", "");
             }
             delete slide.dataset.swipeUnhid;
+          }
+          if (leavingCleanupMap.size === 0) {
+            grainientCtrl?.setPaused?.(false);
           }
         };
         if (prefersReducedMotion()) {
@@ -1045,13 +1052,19 @@
         void toSlide.offsetWidth;
 
         const durationMs = 420;
+        grainientCtrl?.setPaused?.(true);
         committingSwipe = true;
         Reveal.slide(targetIdx);
         committingSwipe = false;
 
+        if (fromSlide.hasAttribute("hidden")) {
+          fromSlide.dataset.swipeUnhid = "1";
+          fromSlide.removeAttribute("hidden");
+        }
         fromSlide.classList.remove("is-swipe-active");
         fromSlide.classList.add("is-leaving");
         toSlide.classList.remove("is-swipe-neighbor");
+        toSlide.classList.add("is-transitioning");
         delete toSlide.dataset.swipeUnhid;
 
         fromSlide.style.setProperty("--swipe-duration", `${durationMs}ms`);
@@ -1339,13 +1352,19 @@
               Math.max(190, Math.min(400, rem * 420 - Math.abs(vSlide) * 70))
             );
 
+            grainientCtrl?.setPaused?.(true);
             committingSwipe = true;
             Reveal.slide(targetIdx);
             committingSwipe = false;
 
+            if (fromSlide.hasAttribute("hidden")) {
+              fromSlide.dataset.swipeUnhid = "1";
+              fromSlide.removeAttribute("hidden");
+            }
             fromSlide.classList.remove("is-swipe-active");
             fromSlide.classList.add("is-leaving");
             toSlide.classList.remove("is-swipe-neighbor");
+            toSlide.classList.add("is-transitioning");
             delete toSlide.dataset.swipeUnhid;
             resetLogoInline();
 
@@ -1541,7 +1560,7 @@
       Reveal.on("slidechanged", (ev) => {
         syncLogo(ev.indexh);
         syncMobileNav(ev.indexh);
-        predecodeNearbySlides(ev.indexh);
+        setTimeout(() => predecodeNearbySlides(ev.indexh), 480);
         if (currentResponsive && ev.currentSlide) {
           ev.currentSlide.scrollTop = 0;
         }
@@ -1555,12 +1574,16 @@
             ev.currentSlide.removeEventListener("transitionend", prevTimer.onEnd);
             leavingCleanupMap.delete(ev.currentSlide);
           }
-          ev.currentSlide.classList.remove("is-leaving", "is-swipe-active", "is-swipe-neighbor");
+          ev.currentSlide.classList.remove("is-leaving", "is-transitioning", "is-swipe-active", "is-swipe-neighbor");
           ev.currentSlide.style.removeProperty("--swipe-duration");
           ev.currentSlide.style.transform = "";
         }
 
         if (ev.previousSlide && ev.previousSlide !== ev.currentSlide) {
+          if (ev.previousSlide.hasAttribute("hidden")) {
+            ev.previousSlide.dataset.swipeUnhid = "1";
+            ev.previousSlide.removeAttribute("hidden");
+          }
           ev.previousSlide.classList.remove("is-swipe-active", "is-swipe-neighbor");
           ev.previousSlide.style.removeProperty("--swipe-duration");
           ev.previousSlide.classList.add("is-leaving");
