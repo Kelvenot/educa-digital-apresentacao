@@ -456,16 +456,20 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   gap: 18px;
 }
 
-/* Manchetes reais empilhadas (Slide 1) */
+/* Manchetes reais empilhadas (Slide 2) */
 .news-stack {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
   gap: 18px;
 }
 
 .news-row {
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: rgba(255, 255, 255, 0.96);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -479,13 +483,14 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  min-height: 28px;
   font-family: var(--font-heading);
   font-size: 15px;
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--green);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .reveal .news-logo {
@@ -1529,6 +1534,7 @@ html.is-responsive .news-row h3 {
 html.is-responsive .news-outlet {
   flex-wrap: wrap;
   gap: 10px;
+  min-height: 24px;
   font-size: 13.5px;
 }
 
