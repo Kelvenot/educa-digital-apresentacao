@@ -136,9 +136,6 @@ main.reveal.reveal-viewport,
 
 .reveal:not(.overview) .slides > section {
   contain: layout style;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  will-change: transform;
 }
 
 .reveal:not(.overview) .slides > section[hidden] {
@@ -152,6 +149,14 @@ main.reveal:not(.overview) .slides > section.is-swipe-neighbor {
   transition: transform var(--swipe-duration, 0.42s) var(--swipe-ease, cubic-bezier(0.22, 1, 0.36, 1)) !important;
 }
 
+main.reveal.is-swiping .slides > section.is-swipe-active,
+main.reveal.is-swiping .slides > section.is-swipe-neighbor,
+main.reveal:not(.overview) .slides > section.is-leaving {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
 main.reveal:not(.overview) .slides > section.past,
 main.reveal.slide:not(.overview) .slides > section.past {
   transform: translate3d(calc(var(--slide-stride, 100%) * -1), 0, 0);
@@ -160,7 +165,7 @@ main.reveal.slide:not(.overview) .slides > section.past {
 
 main.reveal:not(.overview) .slides > section.present,
 main.reveal.slide:not(.overview) .slides > section.present {
-  transform: translate3d(0, 0, 0);
+  transform: none;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
