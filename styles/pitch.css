@@ -299,7 +299,7 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
 
 .slide-body--top {
   justify-content: flex-start;
-  padding-top: 4px;
+  padding-top: 22px;
   gap: 22px;
 }
 
@@ -568,10 +568,10 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
 }
 
 .reveal .phone-stage img {
-  height: 620px;
+  height: 580px;
   width: auto;
   max-width: 100%;
-  max-height: 620px !important;
+  max-height: 580px !important;
   object-fit: contain;
   border-radius: 18px;
   box-shadow: 0 24px 52px rgba(9, 36, 86, 0.18), 0 4px 12px rgba(9, 36, 86, 0.08);
@@ -934,21 +934,11 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   border: var(--card-border);
   box-shadow: var(--card-shadow);
   border-radius: 20px;
-  padding: 22px 26px 22px 30px;
+  padding: 22px 26px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-}
-
-.quote-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 4px;
-  background: var(--green);
 }
 
 .quote-text {
@@ -964,7 +954,7 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   color: var(--green-dark);
 }
 
-/* Arquitetura em fluxo limpo (Slide 8) */
+/* Arquitetura em fluxo limpo (Slide 11) */
 .arch-diagram {
   display: flex;
   flex-direction: column;
@@ -993,7 +983,7 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
   margin-top: 0;
 }
 
-/* Linha leve de pílulas (Slide 10) */
+/* Linha leve de pílulas com ícones (Slide 13) */
 .pill-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1003,17 +993,36 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
 }
 
 .soft-pill {
-  padding: 10px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 20px;
   border-radius: 999px;
-  background: rgba(234, 243, 255, 0.86);
-  border: 1px solid rgba(11, 94, 215, 0.16);
+  background: rgba(234, 243, 255, 0.9);
+  border: 1px solid rgba(11, 94, 215, 0.18);
   font-family: var(--font-heading);
   font-size: 19px;
   font-weight: 800;
   color: var(--ink);
 }
 
-/* Encerramento + QR Code (Slide 11) */
+.soft-pill svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  color: var(--blue);
+}
+
+.soft-pill--green {
+  background: rgba(232, 247, 238, 0.92);
+  border-color: rgba(8, 138, 75, 0.22);
+}
+
+.soft-pill--green svg {
+  color: var(--green);
+}
+
+/* Encerramento + QR Code (Slide 14) */
 .closing-grid {
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
@@ -1033,10 +1042,13 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
 }
 
 .closing-prompt {
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(15, 23, 42, 0.06);
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  padding: 24px 28px;
+  padding: 20px 26px;
 }
 
 .closing-alert-meta {
@@ -1068,9 +1080,31 @@ html:not(.is-responsive) .reveal .slides > section.is-transitioning .ref-table t
 }
 
 .closing-question {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 34px !important;
   font-weight: 900;
-  color: #055930 !important;
+  color: var(--ink) !important;
+}
+
+.closing-question-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--surface-green);
+  border: 1px solid rgba(7, 122, 66, 0.2);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.closing-question-icon svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .qr-card {
@@ -1351,7 +1385,7 @@ html.is-responsive .slide-body {
   width: 100%;
   max-width: 960px;
   align-self: center;
-  padding: 12px clamp(16px, 4.5vw, 40px) 24px;
+  padding: 20px clamp(16px, 4.5vw, 40px) 24px;
   gap: clamp(18px, 3vw, 26px);
   overflow: visible;
 }
@@ -1572,7 +1606,7 @@ html.is-responsive .reveal .web-stage img {
 html.is-responsive .reveal .phone-stage img,
 html.is-responsive .reveal .split--demo .phone-stage img {
   height: auto;
-  max-height: min(56dvh, 440px) !important;
+  max-height: min(40dvh, 320px) !important;
   width: auto;
   max-width: 100%;
   border-radius: 16px;
@@ -1587,7 +1621,7 @@ html.is-responsive .reveal .dual-phone-stage img {
   height: auto;
   width: auto;
   max-width: min(46%, 240px);
-  max-height: min(52dvh, 410px) !important;
+  max-height: min(36dvh, 290px) !important;
   border-radius: 14px;
 }
 
@@ -1617,6 +1651,18 @@ html.is-responsive .closing-prompt p {
 
 html.is-responsive .closing-question {
   font-size: clamp(23px, 5.4vw, 30px) !important;
+  gap: 10px;
+}
+
+html.is-responsive .closing-question-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+html.is-responsive .closing-question-icon svg {
+  width: 18px;
+  height: 18px;
 }
 
 html.is-responsive .qr-card {
@@ -1698,6 +1744,11 @@ html.is-responsive .closing-grid {
 html.is-responsive .soft-pill {
   font-size: clamp(14px, 3.4vw, 17px);
   padding: 8px 16px;
+}
+
+html.is-responsive .soft-pill svg {
+  width: 16px;
+  height: 16px;
 }
 
 html.is-responsive .tech-chips {
@@ -1799,17 +1850,17 @@ html.is-responsive .reveal table.ref-table td:last-child {
 @media (max-width: 720px) {
   html.is-responsive .persona-layout {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
   }
 
   html.is-responsive .persona-photo-shell {
-    width: min(100%, 280px);
-    height: 270px;
-    border-radius: 92px 26px 92px 26px;
+    width: min(100%, 220px);
+    height: 210px;
+    border-radius: 76px 22px 76px 22px;
   }
 
   html.is-responsive .persona-photo-shell--alt {
-    border-radius: 26px 92px 26px 92px;
+    border-radius: 22px 76px 22px 76px;
   }
 }
 
@@ -1840,8 +1891,8 @@ html.is-responsive .reveal table.ref-table td:last-child {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 14px 16px;
-    margin-bottom: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
     border-radius: 18px;
     background: rgba(255, 255, 255, 0.94);
     border: 1px solid rgba(197, 215, 240, 0.85);
